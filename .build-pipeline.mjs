@@ -17,7 +17,9 @@
 //   node .build-pipeline.mjs --platform linux --dry-run   preview another OS's plan (dry-run only)
 //
 // Prerequisites (per build machine):
-//   - Node per .nvmrc (22.22.0).
+//   - Node per .nvmrc (24.x). pnpm, at the version `packageManager` in package.json
+//     pins, is installed by the first step when it is missing (VS Code moved from npm
+//     to pnpm in 1.146).
 //   - Native toolchain to compile node native modules:
 //       Windows: VS Build Tools 2022 (VCTools) + Spectre-mitigated x86/x64 VC runtimes.
 //       Linux:   build-essential, python3, libsecret/libx11 dev headers, plus
@@ -58,15 +60,15 @@ function Log(msg) { const line = `${ts()} ${msg}`; console.log(line); if (!dryRu
 function run(label, cmd, args, env) {
 	Log(`=== STEP: ${label} ===`);
 	if (dryRun) { Log(`[dry-run] ${cmd} ${args.join(' ')}${env ? '   env=' + JSON.stringify(env) : ''}`); return; }
-	// npm is a shell script/.cmd -> needs a shell; node is a real binary -> spawn directly
+	// npm/pnpm are shell scripts/.cmd -> need a shell; node is a real binary -> spawn directly
 	// (so path args with spaces are passed verbatim).
-	const useShell = cmd === 'npm';
+	const useShell = cmd === 'npm' || cmd === 'pnpm';
 	const r = spawnSync(cmd, args, { cwd: root, stdio: 'inherit', shell: useShell, env: { ...process.env, ...(env || {}) } });
 	if (r.error) { Log(`FAIL (${label}): ${r.error.message}`); process.exit(1); }
 	if (r.status !== 0) { Log(`FAIL (${label}) exit=${r.status}`); process.exit(r.status || 1); }
 	Log(`OK   (${label})`);
 }
-const gulp = (taskName, env) => run(taskName, 'npm', ['run', 'gulp', '--', taskName], env);
+const gulp = (taskName, env) => run(taskName, 'pnpm', ['run', 'gulp', taskName], env);
 
 // ---- native modules required per OS ----
 // [package, binary, hardFail] - a missing required (.node) breaks state.vscdb storage
@@ -92,16 +94,19 @@ const nmPath = (pkg, bin) => join(root, 'node_modules', ...pkg.split('/'), 'buil
 if (!dryRun) { try { writeFileSync(log, `=== BUILD START ${new Date().toISOString()} host=${HOST} target=${platform}-${arch}${noInstaller ? ' (no installer)' : ''} ===\n`); } catch { /* ignore */ } }
 Log(`Target: ${platform}-${arch}${dryRun ? '   [dry-run: showing commands only]' : ''}`);
 
-// 1. dependencies
-run('npm install', 'npm', ['install']);
+// 1. dependencies: the pinned pnpm (installed globally with npm when missing), then the
+//    Electron headers the native modules build against, then the install itself.
+run('install pnpm (pinned)', 'node', ['build/azure-pipelines/common/installPnpm.ts']);
+run('preinstall (Electron headers)', 'pnpm', ['run', 'preinstall']);
+run('pnpm install', 'pnpm', ['install']);
 
-// 2. self-heal: a copied/partial node_modules can pass 'npm install' with postinstall
+// 2. self-heal: a copied/partial node_modules can pass 'pnpm install' with install scripts
 //    skipped, leaving native modules uncompiled. Force a full install if the critical
 //    SQLite binary is missing.
 const sqlite = nmPath('@vscode/sqlite3', 'vscode-sqlite3.node');
 if (!dryRun && !existsSync(sqlite)) {
-	Log('vscode-sqlite3.node missing after npm install; forcing a full install');
-	run('force full install (native modules)', 'node', ['build/npm/fast-install.ts', '--force']);
+	Log('vscode-sqlite3.node missing after pnpm install; forcing a full install');
+	run('force full install (native modules)', 'pnpm', ['install', '--force']);
 }
 
 // 3. native-module guard
@@ -118,7 +123,7 @@ if (dryRun) {
 	if (missingRequired.length) {
 		Log('FATAL: required native modules missing (the IDE would fall back to in-memory storage and lose secrets/keys):');
 		for (const m of missingRequired) { Log(`  - ${m}`); }
-		Log("Fix: run 'node build/npm/fast-install.ts --force' with the .nvmrc Node version and a working native toolchain.");
+		Log("Fix: run 'pnpm install --force' with the .nvmrc Node version and a working native toolchain.");
 		process.exit(1);
 	}
 	Log('Native module check: all required .node modules present');

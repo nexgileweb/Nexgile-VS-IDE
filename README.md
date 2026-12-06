@@ -10,15 +10,15 @@ Nexgile Code is a white-labeled distribution of VS Code, customized with enterpr
 
 - **Enterprise Dark Theme** — WCAG AAA compliant Nexgile Dark Enterprise theme
 - **Open VSX Marketplace** — Access thousands of extensions
-- **Full VS Code Compatibility** — Built on VS Code 1.111.0
+- **Full VS Code Compatibility** — Built on VS Code 1.149.0
 - **Cross-Platform** — Windows, macOS, and Linux support
 
 ## Building from Source
 
 ### Prerequisites
 
-- Node.js v22.x
-- Yarn 1.x (`npm install -g yarn@1.22.22`)
+- Node.js, the version in `.nvmrc` (24.x)
+- pnpm, the version `packageManager` in `package.json` pins (`nexgile-build.sh` installs it when missing)
 - Python 3.x
 - VS 2022 Build Tools with C++ Desktop workload (Windows)
 - Git
@@ -39,8 +39,9 @@ Nexgile Code is a white-labeled distribution of VS Code, customized with enterpr
 ### Manual Build (Windows)
 
 ```bash
-yarn install
-yarn watch
+pnpm run preinstall
+pnpm install
+pnpm run watch
 # Launch: ./scripts/code.bat
 ```
 

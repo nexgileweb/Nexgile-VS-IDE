@@ -33,6 +33,46 @@ interface INexgileRelease {
 }
 
 const releases = new Map<string, INexgileRelease>([
+	['1.149', {
+		title: 'Nexgile Code 1.149',
+		intro: `Release date: December 2026
+
+Nexgile Code 1.149 is built on Visual Studio Code 1.149 and ships with version 3.6.175 of the Nexgile Code agent. These notes cover what has changed since Nexgile Code 1.145.`,
+		highlights: [
+			{ icon: 'versions', title: 'Built on Visual Studio Code 1.149', description: 'The editor moves from the Visual Studio Code 1.145 base to 1.149 and picks up the editor, Markdown, browser and performance improvements made in between.' },
+			{ icon: 'file-pdf', title: 'A PDF viewer', description: 'PDF files open in a read-only viewer with find, an outline, zoom and text selection, and a changed PDF opens side by side in Source Control.' },
+			{ icon: 'table', title: 'Markdown tables cell by cell', description: 'The Markdown editor keeps tables rendered while you edit them one cell at a time, and shows details sections as sections that open and close.' },
+			{ icon: 'dashboard', title: 'Less work while idle', description: 'Nexgile Code uses much less CPU while it sits idle, and several memory leaks are fixed.' },
+			{ icon: 'keyboard', title: 'Shortcuts on Wayland', description: 'On Linux with Wayland, keyboard shortcuts follow the keyboard layout the compositor reports, so they run the right commands on non-US layouts.' },
+		],
+		details: `## Nexgile Code IDE
+
+**Built on Visual Studio Code 1.149.** The editor moves from the Visual Studio Code 1.145 base to 1.149. Visual Studio Code's own AI features, including its Agents window and the new title bar button that opens it, stay switched off: all AI in Nexgile Code comes from the Nexgile Code agent.
+
+**A PDF viewer.** PDF files now open inside Nexgile Code in a read-only viewer with find, the document's outline, zoom and text selection. A PDF that changed opens side by side in Source Control.
+
+**Markdown editor.** Tables stay rendered in the Markdown editor, so you edit one cell at a time instead of lining up pipes and separator rows. \`<details>\` and \`<summary>\` blocks show as sections that open and close; one marked \`open\` starts open.
+
+**Integrated Browser.** Right-click a tab and choose **Duplicate Tab** to open the same page again. Sites that ask for a user name and password with HTTP Basic sign-in now work, \`workbench.browser.userAgent\` sets the user agent the browser reports, \`workbench.externalUriOpeners\` can send links you choose to the Integrated Browser, and \`workbench.browser.dimOnOverlay\` keeps a page from dimming under hovers. The Integrated Browser is for your own browsing; the Nexgile Code agent keeps its own browser.
+
+**Performance.** Nexgile Code uses much less CPU while idle, and memory leaks in tasks, source control, the Problems view and test results are fixed.
+
+**Linux.** On Wayland, keyboard shortcuts follow the keyboard layout the compositor reports, so they run the right commands on non-US layouts. Set \`keyboard.waylandKeymap\` to \`false\` and restart to go back.
+
+**To try (experimental).** Drawing the editor with the GPU (\`editor.experimentalGpuAcceleration\`), faster syntax highlighting built with WebAssembly (\`editor.textMateWebAssembly\`, then **Developer: Reload Window**), a faster diff algorithm (\`diffEditor.diffAlgorithm\` set to \`advanced-wasm\`), a **+** button in the tab bar for a new file (\`workbench.editor.newTabButton\`), and rounder, roomier panels (\`workbench.sizeCustomizations\`).
+
+**Supported systems.** Running Nexgile Code on macOS Ventura and Sonoma, and on 32-bit ARM Linux, is deprecated.
+
+## Earlier in Nexgile Code 1.145
+
+Coming from Nexgile Code 1.145? Its builds moved Nexgile Code from the Visual Studio Code 1.141 base to 1.145:
+
+- **A Markdown editor**: Reopen Editor With... > Markdown Editor edits a Markdown file as rendered text, with images pasted straight in and F2 renaming a file link everywhere it appears.
+- **A new issue reporter**: Help > Report Issue opens a single-page reporter that can attach a screenshot or a screen recording.
+- **Every problem in a big file**: up to 5,000 errors and warnings underlined in a file instead of 500.
+- **Terminal sign-in prompts in front** on Windows, and **a reminder to update** once a build is two months old.
+`,
+	}],
 	['1.145', {
 		title: 'Nexgile Code 1.145',
 		intro: `Release date: November 2026

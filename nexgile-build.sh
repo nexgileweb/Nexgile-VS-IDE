@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Nexgile Code — Build Script
 # Usage: ./nexgile-build.sh [dev|prod|setup]
-#   dev   — Development build (yarn watch)
+#   dev   — Development build (pnpm run watch)
 #   prod  — Production build (minified, packaged)
 #   setup — Install dependencies only
 
@@ -28,17 +28,15 @@ check_prereqs() {
 
   # Node.js
   if ! command -v node &>/dev/null; then
-    fail "Node.js is not installed. Install v22.x from https://nodejs.org"
+    fail "Node.js is not installed. Install the version in .nvmrc from https://nodejs.org"
   fi
   NODE_VER=$(node -v)
   ok "Node.js $NODE_VER"
 
-  # Yarn
-  if ! command -v yarn &>/dev/null; then
-    fail "Yarn is not installed. Run: npm install -g yarn@1.22.22"
-  fi
-  YARN_VER=$(yarn --version)
-  ok "Yarn $YARN_VER"
+  # pnpm, at the version `packageManager` in package.json pins (installed when missing)
+  node build/azure-pipelines/common/installPnpm.ts || fail "Could not install the pinned pnpm"
+  PNPM_VER=$(pnpm --version)
+  ok "pnpm $PNPM_VER"
 
   # Python
   if ! command -v python &>/dev/null && ! command -v python3 &>/dev/null; then
@@ -81,7 +79,8 @@ generate_icons() {
 
 install_deps() {
   info "Installing dependencies (this may take several minutes)..."
-  yarn install --frozen-lockfile 2>/dev/null || yarn install
+  pnpm run preinstall
+  pnpm install
   ok "Dependencies installed"
 }
 
@@ -95,7 +94,7 @@ dev_build() {
   info "Starting development build..."
   info "Use Ctrl+C to stop. Launch with: ./scripts/code.bat"
   echo ""
-  yarn watch
+  pnpm run watch
 }
 
 # ── Production Build ──────────────────────────────────────────────────
@@ -106,16 +105,16 @@ prod_build() {
   install_deps
 
   info "Compiling production build..."
-  yarn gulp compile-build
-  yarn gulp compile-extension-media
-  yarn gulp compile-extensions-build
-  yarn gulp minify-vscode
+  pnpm run gulp compile-build
+  pnpm run gulp compile-extension-media
+  pnpm run gulp compile-extensions-build
+  pnpm run gulp minify-vscode
 
   info "Packaging Windows x64..."
-  yarn gulp "vscode-win32-x64-min-ci"
+  pnpm run gulp "vscode-win32-x64-min-ci"
 
   info "Creating user setup installer..."
-  yarn gulp "vscode-win32-x64-user-setup"
+  pnpm run gulp "vscode-win32-x64-user-setup"
 
   ok "Production build complete!"
   info "Outputs:"

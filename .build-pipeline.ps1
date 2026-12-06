@@ -14,8 +14,9 @@
 #   node .build-pipeline.mjs [--no-installer] [--arch <x64|arm64|armhf>]
 #
 # Prerequisites (per build machine):
-#   1. Node.js 22.22.0 (see .nvmrc). Either install system-wide, or extract a
+#   1. Node.js 24.x (see .nvmrc). Either install system-wide, or extract a
 #      portable copy and point $env:NEXGILE_NODE_DIR at it before running this.
+#      The driver installs the pnpm version package.json pins when it is missing.
 #   2. Visual Studio Build Tools 2022 with:
 #        - Microsoft.VisualStudio.Workload.VCTools
 #        - Microsoft.VisualStudio.Component.VC.Runtimes.x86.x64.Spectre  (REQUIRED)

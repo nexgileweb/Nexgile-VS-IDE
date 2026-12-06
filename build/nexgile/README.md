@@ -6,8 +6,8 @@ fresh install, offline, with no marketplace round trip and no per-user setup.
 `languageExtensions.json` is the source of truth. The matching entries in `product.json` are generated.
 
 ```sh
-npm run check-language-extensions   # CI: verify the pins still resolve and hash identically
-npm run sync-language-extensions    # rewrite the generated block in product.json
+pnpm run check-language-extensions   # CI: verify the pins still resolve and hash identically
+pnpm run sync-language-extensions    # rewrite the generated block in product.json
 node build/nexgile/syncLanguageExtensions.ts --write --update   # also re-resolve unpinned versions
 node build/nexgile/syncLanguageExtensions.ts --only redhat.java # work on one extension
 ```
@@ -104,6 +104,6 @@ Offline installs are unaffected: they simply keep the version that shipped.
    frequently wrong or absent.
 2. Confirm it registers real language providers. A TextMate grammar, a linter, or a formatter
    contributes nothing to `vscode.executeDefinitionProvider` and is not worth the installer weight.
-3. Add the entry, run `npm run sync-language-extensions`, and read every warning it prints.
+3. Add the entry, run `pnpm run sync-language-extensions`, and read every warning it prints.
 4. Record the license and the upstream repository in the attribution manifest — several of these
    (EPL-2.0, MPL-2.0) carry a written offer of source obligation that redistribution triggers.
