@@ -37,13 +37,15 @@ const releases = new Map<string, INexgileRelease>([
 		title: 'Nexgile Code 1.149',
 		intro: `Release date: December 2026
 
-Nexgile Code 1.149 is built on Visual Studio Code 1.149 and ships with version 3.6.175 of the Nexgile Code agent. These notes cover what has changed since Nexgile Code 1.145.`,
+Nexgile Code 1.149 is built on Visual Studio Code 1.149 and ships with version 3.6.176 of the Nexgile Code agent. These notes cover what has changed since Nexgile Code 1.145.`,
 		highlights: [
 			{ icon: 'versions', title: 'Built on Visual Studio Code 1.149', description: 'The editor moves from the Visual Studio Code 1.145 base to 1.149 and picks up the editor, Markdown, browser and performance improvements made in between.' },
 			{ icon: 'file-pdf', title: 'A PDF viewer', description: 'PDF files open in a read-only viewer with find, an outline, zoom and text selection, and a changed PDF opens side by side in Source Control.' },
 			{ icon: 'table', title: 'Markdown tables cell by cell', description: 'The Markdown editor keeps tables rendered while you edit them one cell at a time, and shows details sections as sections that open and close.' },
 			{ icon: 'dashboard', title: 'Less work while idle', description: 'Nexgile Code uses much less CPU while it sits idle, and several memory leaks are fixed.' },
 			{ icon: 'keyboard', title: 'Shortcuts on Wayland', description: 'On Linux with Wayland, keyboard shortcuts follow the keyboard layout the compositor reports, so they run the right commands on non-US layouts.' },
+			{ icon: 'type-hierarchy', title: 'Cortex on NxGraph 2.12.0', description: 'Cortex now reads many more languages the way their compilers do, and its heavy tabs no longer hold up the chat on a big repository.' },
+			{ icon: 'reply', title: 'Reply to a message', description: 'Answer one earlier message, or the words you select in it, in the chat, the Agent Manager, Threads and Greenfield.' },
 		],
 		details: `## Nexgile Code IDE
 
@@ -62,6 +64,22 @@ Nexgile Code 1.149 is built on Visual Studio Code 1.149 and ships with version 3
 **To try (experimental).** Drawing the editor with the GPU (\`editor.experimentalGpuAcceleration\`), faster syntax highlighting built with WebAssembly (\`editor.textMateWebAssembly\`, then **Developer: Reload Window**), a faster diff algorithm (\`diffEditor.diffAlgorithm\` set to \`advanced-wasm\`), a **+** button in the tab bar for a new file (\`workbench.editor.newTabButton\`), and rounder, roomier panels (\`workbench.sizeCustomizations\`).
 
 **Supported systems.** Running Nexgile Code on macOS Ventura and Sonoma, and on 32-bit ARM Linux, is deprecated.
+
+## Nexgile Code agent 3.6.176
+
+**Cortex runs on NxGraph 2.12.0.** Pascal and Delphi, Scala, Ruby, Solidity, COBOL, PowerShell, Metal, Java and C# are now read and linked the way their own compilers resolve them, C and C++ calls land on the right overload, SQL files are read statement by statement, and Kotlin, Dart, Groovy, ABAP, R, Luau, Nix, Objective-C, Erlang, Elixir, Go, Bash and Terraform resolve far more calls, fields and types. Each project's index is built again the first time it opens after this update.
+
+**Cortex keeps out of the way.** The Cortex panel's heavy tabs (Subsystems, Unreferenced, Codemaps, Hotspots and Checks) are worked out on a thread of their own, so they no longer hold up the chat on a big repository. While an agent edits files, the index waits and takes its edits in afterwards, so the agent's next step no longer waits for a re-index, and the flows Cortex traces run within a memory and a time limit.
+
+**Reply to a message.** Hover over a message in the chat, the Agent Manager, Threads or Greenfield and choose **Reply**, or select words in an answer to reply to just those. The quote shows at the top of your message, and a click on it brings the original into view.
+
+**Import a conversation.** **Import Conversations** continues a chat from another AI tool in a new Nexgile chat: ChatGPT and claude.ai data exports, ChatGPT and Gemini share links, Claude Code sessions, GitHub Copilot Chat exports, Markdown, plain text or pasted text. Nothing in the other tool changes.
+
+**Desktop notifications.** When a task is ready to review or waits for your answer or approval while its chat is not in front of you, Nexgile Code shows a desktop notification with the start of the reply or question; clicking it opens that conversation. Turn it off in **Settings > Notifications**.
+
+**An audit log on your machine.** Each step of the agent's work, from your request to model calls, tool calls, file changes, commands and approvals, is recorded in a local log whose lines are chained, so an edited or missing line shows. Each line names the machine, never a person, and nothing is sent anywhere; **Nexgile Code: Export Audit Trail** exports it, and \`nexgile-code.audit.enabled\` turns it off.
+
+**Search and steadier agents.** A search now covers hidden files such as \`.github\`, can show lines around each match, says when it was cut short, and no longer answers "0 results" for a search that did not run. The agent is stopped sooner when it repeats a read or an edit, and on Claude it needs fewer model requests to edit, check and finish a task.
 
 ## Earlier in Nexgile Code 1.145
 
