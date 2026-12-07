@@ -4,6 +4,28 @@
  *--------------------------------------------------------------------------------------------*/
 
 /* ==========================================================================
+	Glass rule — read before adding backdrop-filter, transform or filter
+
+	Menus, submenus and dropdowns are `position: fixed` elements that the
+	workbench places inside the part, toolbar or menu that opened them. An
+	ancestor with `backdrop-filter`, `transform`, `filter`, `perspective`,
+	`contain` or `will-change` becomes the containing block of those elements,
+	and its `overflow` then clips them: a menu is cut off at the edge of the
+	side bar or panel it was opened from, and a submenu by its parent menu.
+
+	So these properties stay off anything that other UI opens inside of:
+	parts (side bars, panel, status bar), tab and header bars, the terminal,
+	editors and menus. They are fine on leaf controls (a button, a key label,
+	the command center pill) and on floating widgets that do not clip what
+	opens inside them (quick input, suggest, hover, find, parameter hints,
+	dialogs, the debug toolbar).
+
+	A blur on a part showed nothing anyway: nothing is painted behind a part.
+
+	nexgileGlass.test.ts lists every place that still has one of them.
+	========================================================================== */
+
+/* ==========================================================================
 	Part 1: Custom Typography — Inter Variable Font
 	========================================================================== */
 
@@ -106,7 +128,6 @@
 	========================================================================== */
 
 .monaco-workbench .part.sidebar {
-	backdrop-filter: blur(20px) saturate(150%) !important;
 	background: rgba(6,10,16,0.80) !important;
 	border-right: 1px solid rgba(3,214,198,0.08) !important;
 }
@@ -137,7 +158,6 @@
 /* Tab bar: slightly transparent */
 .monaco-workbench .part.editor > .content .editor-group-container > .title {
 	background: rgba(8,12,20,0.6) !important;
-	backdrop-filter: blur(8px) !important;
 }
 
 /* Individual tabs: card shape with margin spacing */
@@ -179,7 +199,6 @@
 	========================================================================== */
 
 .monaco-workbench .part.panel {
-	backdrop-filter: blur(16px) saturate(140%) !important;
 	background: rgba(7,11,18,0.85) !important;
 	border-top: 1px solid rgba(3,214,198,0.12) !important;
 	box-shadow: 0 -2px 16px rgba(0,0,0,0.15) !important;
@@ -197,7 +216,6 @@
 .monaco-workbench .part.statusbar {
 	background: linear-gradient(90deg, rgba(4,8,16,0.95), rgba(3,214,198,0.06) 35%, rgba(3,214,198,0.06) 65%, rgba(4,8,16,0.95)) !important;
 	border-top: 1px solid rgba(3,214,198,0.15) !important;
-	backdrop-filter: blur(12px) !important;
 	height: 26px !important;
 	font-size: 11.5px !important;
 }
@@ -252,7 +270,6 @@
 	========================================================================== */
 
 .context-view .monaco-menu {
-	backdrop-filter: blur(20px) saturate(180%) !important;
 	background: rgba(10,15,26,0.90) !important;
 	border: 1px solid rgba(3,214,198,0.12) !important;
 	border-radius: 12px !important;
@@ -375,7 +392,6 @@
 }
 
 .monaco-workbench .notifications-container .notification {
-	backdrop-filter: blur(20px) saturate(160%) !important;
 	background: rgba(10,15,26,0.88) !important;
 	border-left: 3px solid #03D6C6 !important;
 	border-radius: 12px !important;
@@ -530,17 +546,11 @@
 	Part 17: Breadcrumb Bar
 	========================================================================== */
 
-.monaco-workbench .breadcrumbs-below-tabs {
-	backdrop-filter: blur(8px) !important;
-}
+/* No rules: the breadcrumb bar is a container, see the glass rule at the top. */
 
 /* ==========================================================================
 	Part 18: Extension / Marketplace Views
 	========================================================================== */
-
-.monaco-workbench .extension-editor {
-	backdrop-filter: blur(8px) !important;
-}
 
 /* Extension list items */
 .monaco-workbench .extensions-list .monaco-list-row {
@@ -552,9 +562,7 @@
 	Part 19: Terminal
 	========================================================================== */
 
-.monaco-workbench .terminal-wrapper {
-	backdrop-filter: blur(12px) !important;
-}
+/* No rules: the terminal is a container, see the glass rule at the top. */
 
 /* ==========================================================================
 	Part 20: Debug Toolbar
@@ -581,9 +589,7 @@
 	Part 22: Editor Group Header — Refined Breadcrumb + Action Spacing
 	========================================================================== */
 
-.monaco-workbench .part.editor > .content .editor-group-container > .editor-group-header {
-	backdrop-filter: blur(8px) !important;
-}
+/* No rules: the editor group header is a container, see the glass rule at the top. */
 
 /* ==========================================================================
 	Part 23: Minimap — Soft Edges
@@ -614,7 +620,6 @@
 	========================================================================== */
 
 .monaco-workbench .part.auxiliarybar {
-	backdrop-filter: blur(20px) saturate(150%) !important;
 	background: rgba(6,10,16,0.80) !important;
 	border-left: 1px solid rgba(3,214,198,0.08) !important;
 }
