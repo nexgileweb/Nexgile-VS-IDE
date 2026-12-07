@@ -456,12 +456,12 @@ export class ChatEntitlementService extends Disposable implements IChatEntitleme
 		this.sentimentObs = observableFromEvent(this.onDidChangeSentiment, () => this.sentiment);
 
 		if ((isWeb && !environmentService.remoteAuthority && !environmentService.isSessionsWindow)) {
-			ChatEntitlementContextKeys.Setup.hidden.bindTo(this.contextKeyService).set(true); // hide copilot UI on web if unsupported
+			this.setHiddenWithoutContext(true); // hide copilot UI on web if unsupported
 			return;
 		}
 
 		if (!productService.defaultChatAgent) {
-			ChatEntitlementContextKeys.Setup.hidden.bindTo(this.contextKeyService).set(true); // hide copilot UI when no chat agent configured
+			this.setHiddenWithoutContext(true); // hide copilot UI when no chat agent configured
 			return; // we need a default chat agent configured going forward from here
 		}
 
@@ -751,8 +751,25 @@ export class ChatEntitlementService extends Disposable implements IChatEntitleme
 			// Set the context key directly as a fallback.
 			// Nexgile: with no default chat agent the native chat UI stays hidden; a policy gate
 			// lifting its restriction (setForceHidden(false)) must not un-hide it.
-			ChatEntitlementContextKeys.Setup.hidden.bindTo(this.contextKeyService).set(hidden || !product.defaultChatAgent);
+			this.setHiddenWithoutContext(hidden || !product.defaultChatAgent);
 		}
+	}
+
+	/**
+	 * `chatSetupHidden` where no ChatEntitlementContext owns it, bound once.
+	 *
+	 * Nexgile: binding a context key resets it to its declared default (`false`) before
+	 * `set`, so binding on every call showed chat for an instant each time the account
+	 * policy gate applied its state. Every sentiment listener saw it: the Agent Sessions
+	 * log channel was registered, removed and registered again at each start, and its
+	 * second log file clashed with the first ("Unable to create file
+	 * '...agentSessionsOutput.log' that already exists").
+	 */
+	private hiddenContextKeyWithoutContext: IContextKey<boolean> | undefined;
+
+	private setHiddenWithoutContext(hidden: boolean): void {
+		this.hiddenContextKeyWithoutContext ??= ChatEntitlementContextKeys.Setup.hidden.bindTo(this.contextKeyService);
+		this.hiddenContextKeyWithoutContext.set(hidden);
 	}
 
 	async update(token: CancellationToken): Promise<void> {
