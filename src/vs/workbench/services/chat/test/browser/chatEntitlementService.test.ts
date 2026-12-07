@@ -47,7 +47,7 @@ suite('ChatEntitlementService without a default chat agent', () => {
 
 	test('the account policy gate applying its state never shows chat, not even for an instant', () => {
 		const { service, contextKeyService } = createService();
-		const hiddenOnEachChange: boolean[] = [];
+		const hiddenOnEachChange: Array<boolean | undefined> = [];
 		disposables.add(contextKeyService.onDidChangeContext(e => {
 			if (e.affectsSome(new Set([ChatEntitlementContextKeys.Setup.hidden.key]))) {
 				hiddenOnEachChange.push(service.sentiment.hidden);
