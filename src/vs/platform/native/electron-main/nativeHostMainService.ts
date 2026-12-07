@@ -106,6 +106,10 @@ export class NativeHostMainService extends Disposable implements INativeHostMain
 		this._register(windowsMainService.onDidDestroyWindow(window => this.agentsWindowInvitations.resetWindow(window.id, false)));
 		this._register(lifecycleMainService.onWillLoadWindow(event => this.agentsWindowInvitations.resetWindow(event.window.id, event.reason === LoadReason.RELOAD)));
 
+		// A persistent toast outlives a focus change, never the window that can answer its click
+		this._register(windowsMainService.onDidDestroyWindow(window => this.clearPersistentToasts(window.id)));
+		this._register(lifecycleMainService.onWillLoadWindow(event => this.clearPersistentToasts(event.window.id)));
+
 		// Events
 		{
 			this.onDidOpenMainWindow = Event.map(this.windowsMainService.onDidOpenWindow, window => window.id);
@@ -1671,6 +1675,8 @@ export class NativeHostMainService extends Disposable implements INativeHostMain
 
 	private readonly activeToasts = this._register(new DisposableMap<string>());
 	private readonly activeToastDedupeKeys = new Map<string, string>();
+	/** The toasts `clearToasts` leaves alone, each with the window that showed it. */
+	private readonly persistentToasts = new Map<string, number | undefined>();
 
 	async showToast(windowId: number | undefined, options: IToastOptions): Promise<IToastResult> {
 		if (!Notification.isSupported()) {
@@ -1695,6 +1701,9 @@ export class NativeHostMainService extends Disposable implements INativeHostMain
 		if (options.dedupeKey) {
 			this.activeToastDedupeKeys.set(options.dedupeKey, options.id);
 		}
+		if (options.persistent) {
+			this.persistentToasts.set(options.id, windowId);
+		}
 
 		const cts = new CancellationTokenSource();
 
@@ -1703,6 +1712,7 @@ export class NativeHostMainService extends Disposable implements INativeHostMain
 			if (options.dedupeKey && this.activeToastDedupeKeys.get(options.dedupeKey) === options.id) {
 				this.activeToastDedupeKeys.delete(options.dedupeKey);
 			}
+			this.persistentToasts.delete(options.id);
 			toast.removeAllListeners();
 			toast.close();
 			cts.dispose(true);
@@ -1730,7 +1740,24 @@ export class NativeHostMainService extends Disposable implements INativeHostMain
 	}
 
 	async clearToasts(): Promise<void> {
-		this.activeToasts.clearAndDisposeAll();
+		if (this.persistentToasts.size === 0) {
+			this.activeToasts.clearAndDisposeAll();
+			return;
+		}
+
+		for (const toastId of [...this.activeToasts.keys()]) {
+			if (!this.persistentToasts.has(toastId)) {
+				this.activeToasts.deleteAndDispose(toastId);
+			}
+		}
+	}
+
+	private clearPersistentToasts(windowId: number): void {
+		for (const [toastId, owner] of [...this.persistentToasts]) {
+			if (owner === windowId) {
+				this.activeToasts.deleteAndDispose(toastId);
+			}
+		}
 	}
 
 	//#endregion

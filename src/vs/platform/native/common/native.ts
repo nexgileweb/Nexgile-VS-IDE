@@ -29,6 +29,14 @@ export interface IToastOptions {
 	readonly actions?: readonly string[];
 
 	readonly silent?: boolean;
+
+	/**
+	 * Keeps the toast when toasts are cleared in bulk (`clearToasts`, which every window does
+	 * when it gains focus). It goes when it is clicked, closed, cleared by its id, or when the
+	 * window that showed it reloads or is destroyed. For a toast whose owner clears it itself
+	 * once it no longer applies (Nexgile-CodingAgent#1260).
+	 */
+	readonly persistent?: boolean;
 }
 
 export interface IToastResult {

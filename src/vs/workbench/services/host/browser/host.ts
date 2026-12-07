@@ -24,6 +24,15 @@ export interface IToastOptions {
 	readonly actions?: readonly string[];
 
 	readonly silent?: boolean;
+
+	/**
+	 * Keeps a native toast when the window gains focus, which clears every other toast. It
+	 * goes when it is clicked, closed, cancelled through its token, or when the window that
+	 * showed it reloads or closes. For a toast whose owner cancels it itself once it no longer
+	 * applies (Nexgile-CodingAgent#1260). A browser toast, the fallback where no native one can
+	 * be shown, is cleared with the others.
+	 */
+	readonly persistent?: boolean;
 }
 
 export interface IToastResult {
