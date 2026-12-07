@@ -37,7 +37,7 @@ const releases = new Map<string, INexgileRelease>([
 		title: 'Nexgile Code 1.149',
 		intro: `Release date: December 2026
 
-Nexgile Code 1.149 is built on Visual Studio Code 1.149 and ships with version 3.6.178 of the Nexgile Code agent. These notes cover what has changed since Nexgile Code 1.145.`,
+Nexgile Code 1.149 is built on Visual Studio Code 1.149 and ships with version 3.6.179 of the Nexgile Code agent. These notes cover what has changed since Nexgile Code 1.145.`,
 		highlights: [
 			{ icon: 'versions', title: 'Built on Visual Studio Code 1.149', description: 'The editor moves from the Visual Studio Code 1.145 base to 1.149 and picks up the editor, Markdown, browser and performance improvements made in between.' },
 			{ icon: 'file-pdf', title: 'A PDF viewer', description: 'PDF files open in a read-only viewer with find, an outline, zoom and text selection, and a changed PDF opens side by side in Source Control.' },
@@ -65,7 +65,7 @@ Nexgile Code 1.149 is built on Visual Studio Code 1.149 and ships with version 3
 
 **Supported systems.** Running Nexgile Code on macOS Ventura and Sonoma, and on 32-bit ARM Linux, is deprecated.
 
-## Nexgile Code agent 3.6.178
+## Nexgile Code agent 3.6.179
 
 **New models.** Claude Fable 5.2 is offered with Anthropic, Amazon Bedrock, Google Vertex, OpenRouter and Vercel AI Gateway; GPT-6.2 Sol and Astra and GPT-6.1 Terra with OpenAI and Codex; Gemini 4 Hydrogen, Neon and Carbon with the Gemini API and Vertex; Kimi K3.1 Pro with Moonshot, Fireworks and Baseten; and MiniMax M4. Providers whose default model is no longer served now start on a current one (OpenAI and Codex on GPT-6.2 Sol, Moonshot on Kimi K3.1 Pro, MiniMax on MiniMax M4), and retired models are marked deprecated. Claude Opus 5.5 now runs at medium effort by default, as Anthropic advises for it, so it thinks less and finishes sooner; a profile with an effort saved keeps it.
 
@@ -87,7 +87,7 @@ Nexgile Code 1.149 is built on Visual Studio Code 1.149 and ships with version 3
 
 **An audit log on your machine.** Each step of the agent's work, from your request to model calls, tool calls, file changes, commands and approvals, is recorded in a local log whose lines are chained, so an edited or missing line shows. Each line names the machine, never a person, and nothing is sent anywhere; **Nexgile Code: Export Audit Trail** exports it, and \`nexgile-code.audit.enabled\` turns it off.
 
-**Search and steadier agents.** A search now covers hidden files such as \`.github\`, can show lines around each match, says when it was cut short, and no longer answers "0 results" for a search that did not run. The agent is stopped sooner when it repeats a read or an edit, and on Claude it needs fewer and smaller model requests to edit, check and finish a task. A chat's cost now counts every request made for it, Claude's output tokens included.
+**Search and steadier agents.** A search now covers hidden files such as \`.github\`, can show lines around each match, says when it was cut short, and no longer answers "0 results" for a search that did not run. The agent is stopped sooner when it repeats a read or an edit, and on Claude it needs fewer and smaller model requests to edit, check and finish a task. A chat's cost now counts every request made for it, Claude's output tokens included. On a large indexed repository each step starts about half a second sooner, since Cortex's facts are read once per task, and auto mode's checks cost less on Claude, review a long write's parts at once and skip a check command that checks nothing.
 
 ## Earlier in Nexgile Code 1.145
 

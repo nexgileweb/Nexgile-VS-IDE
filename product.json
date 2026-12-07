@@ -111,10 +111,10 @@
 		},
 		{
 			"name": "nexgile.nexgile-code",
-			"version": "3.6.178",
-			"sha256": "d9d556fedfc4ce00a02353d244f415bfc128516219d7e45763477cda77ff4679",
+			"version": "3.6.179",
+			"sha256": "3eceffecd3eb326060ba3fb4010604d0eb0ac87b897060935ee68e59f15cc799",
 			"repo": "https://github.com/nexgileweb/Nexgile-RC-CodingAgent",
-			"vsix": "build/extensions/nexgile-code-3.6.178.vsix",
+			"vsix": "build/extensions/nexgile-code-3.6.179.vsix",
 			"metadata": {
 				"id": "nexgile-code-builtin-001",
 				"publisherId": {
