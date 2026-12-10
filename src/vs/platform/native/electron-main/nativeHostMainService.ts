@@ -60,6 +60,7 @@ import { AgentHostEditorUpdate, AgentsWindowInvitationState, IAgentHostEditorSta
 import { IApplicationStorageMainService } from '../../storage/electron-main/storageMainService.js';
 import { isOnBatteryPower, isPowerSaveBlockerStarted, onDidChangeOnBatteryPower, startPowerSaveBlocker, stopPowerSaveBlocker } from './power.js';
 import { MouseMoveForwarder } from './mouseMoveForwarder.js';
+import { LinuxNotificationMarkup } from './linuxNotificationMarkup.js';
 
 /**
  * Whether a window that ignores mouse events needs a {@link MouseMoveForwarder} to receive mouse moves: on Windows, Electron 43
@@ -1677,6 +1678,8 @@ export class NativeHostMainService extends Disposable implements INativeHostMain
 	private readonly activeToastDedupeKeys = new Map<string, string>();
 	/** The toasts `clearToasts` leaves alone, each with the window that showed it. */
 	private readonly persistentToasts = new Map<string, number | undefined>();
+	/** A Linux notification service may read the body as markup; a toast's body is plain text. */
+	private readonly linuxNotificationMarkup = isLinux ? new LinuxNotificationMarkup() : undefined;
 
 	async showToast(windowId: number | undefined, options: IToastOptions): Promise<IToastResult> {
 		if (!Notification.isSupported()) {
@@ -1706,8 +1709,10 @@ export class NativeHostMainService extends Disposable implements INativeHostMain
 		}
 
 		const cts = new CancellationTokenSource();
+		let gone = false;
 
 		disposables.add(toDisposable(() => {
+			gone = true;
 			this.activeToasts.deleteAndDispose(options.id);
 			if (options.dedupeKey && this.activeToastDedupeKeys.get(options.dedupeKey) === options.id) {
 				this.activeToastDedupeKeys.delete(options.dedupeKey);
@@ -1731,7 +1736,17 @@ export class NativeHostMainService extends Disposable implements INativeHostMain
 			toast.on('close', () => resolve({ supported: true, clicked: false }));
 			toast.on('failed', () => resolve({ supported: false, clicked: false }));
 
-			toast.show();
+			if (options.body && this.linuxNotificationMarkup) {
+				// The toast is already registered, so a clear that comes while the service is asked still finds it
+				this.linuxNotificationMarkup.body(options.body).then(body => {
+					if (!gone) {
+						toast.body = body;
+						toast.show();
+					}
+				});
+			} else {
+				toast.show();
+			}
 		});
 	}
 
