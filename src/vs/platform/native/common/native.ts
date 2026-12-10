@@ -42,6 +42,12 @@ export interface IToastOptions {
 export interface IToastResult {
 	readonly supported: boolean;
 	/**
+	 * True when the system was asked to show the toast and refused (on Linux: no notification
+	 * service is running), so nothing was shown. A browser notification in this application goes
+	 * to the same system, so it is not tried: it would neither show nor fail (Nexgile-CodingAgent#1260).
+	 */
+	readonly failed?: boolean;
+	/**
 	 * True when a live toast with the requested dedupe key is already visible.
 	 */
 	readonly suppressed?: boolean;

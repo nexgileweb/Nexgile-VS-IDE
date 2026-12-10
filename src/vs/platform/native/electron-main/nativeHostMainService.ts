@@ -1734,7 +1734,7 @@ export class NativeHostMainService extends Disposable implements INativeHostMain
 			toast.on('click', () => resolve({ supported: true, clicked: true }));
 			toast.on('action', (_event, actionIndex) => resolve({ supported: true, clicked: true, actionIndex }));
 			toast.on('close', () => resolve({ supported: true, clicked: false }));
-			toast.on('failed', () => resolve({ supported: false, clicked: false }));
+			toast.on('failed', () => resolve({ supported: false, failed: true, clicked: false }));
 
 			if (options.body && this.linuxNotificationMarkup) {
 				// The toast is already registered, so a clear that comes while the service is asked still finds it

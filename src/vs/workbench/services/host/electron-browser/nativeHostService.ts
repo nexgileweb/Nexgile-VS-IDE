@@ -255,8 +255,8 @@ class WorkbenchHostService extends Disposable implements IHostService {
 		try {
 			// Try native OS notifications first
 			const nativeToast = await this.nativeHostService.showToast({ ...options, id });
-			if (nativeToast.supported) {
-				return nativeToast;
+			if (nativeToast.supported || nativeToast.failed) {
+				return nativeToast; // a browser notification would go to the system that just refused, and never settle
 			}
 
 			// Then fallback to browser notifications
