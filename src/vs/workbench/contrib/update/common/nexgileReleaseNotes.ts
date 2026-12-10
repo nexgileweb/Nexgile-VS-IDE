@@ -37,7 +37,7 @@ const releases = new Map<string, INexgileRelease>([
 		title: 'Nexgile Code 1.149',
 		intro: `Release date: December 2026
 
-Nexgile Code 1.149 is built on Visual Studio Code 1.149 and ships with version 3.6.180 of the Nexgile Code agent. These notes cover what has changed since Nexgile Code 1.145.`,
+Nexgile Code 1.149 is built on Visual Studio Code 1.149 and ships with version 3.6.181 of the Nexgile Code agent. These notes cover what has changed since Nexgile Code 1.145.`,
 		highlights: [
 			{ icon: 'versions', title: 'Built on Visual Studio Code 1.149', description: 'The editor moves from the Visual Studio Code 1.145 base to 1.149 and picks up the editor, Markdown, browser and performance improvements made in between.' },
 			{ icon: 'file-pdf', title: 'A PDF viewer', description: 'PDF files open in a read-only viewer with find, an outline, zoom and text selection, and a changed PDF opens side by side in Source Control.' },
@@ -67,9 +67,9 @@ Nexgile Code 1.149 is built on Visual Studio Code 1.149 and ships with version 3
 
 **Supported systems.** Running Nexgile Code on macOS Ventura and Sonoma, and on 32-bit ARM Linux, is deprecated.
 
-## Nexgile Code agent 3.6.180
+## Nexgile Code agent 3.6.181
 
-**Attach any file.** The paperclip under the chat box, a drop or a paste attaches PDFs, Word documents, spreadsheets, slides, e-mails, ZIP archives, logs, HAR captures, videos, audio and pictures. Each file is copied into the chat's own storage, never into your project, and the model gets its text with credentials removed; a video goes as key frames with a transcript. **Files in this chat** in the chat's menu lists them all.
+**Attach any file.** The paperclip under the chat box, a drop or a paste attaches PDFs, Word documents, spreadsheets, slides, e-mails, ZIP archives, logs, HAR captures, videos, audio and pictures. Each file is copied into the chat's own storage, never into your project, and the model gets its text with credentials removed; a video goes as key frames with a transcript. **Files in this chat** in the chat's menu lists them all, and a forked chat keeps copies of its own.
 
 **A check for secrets before sending.** Your message, the files you mention, tool results and the agent's instructions are checked on your machine for API keys, tokens, passwords and private keys. When something is found, nothing is sent until you choose **Mask and send**, **Leave out and send** or **Don't send**. Email addresses, phone numbers, payment cards, IBANs and national ID numbers can be turned on in Settings. Detection is best effort, so keep secrets out of files the agent reads where you can.
 
@@ -79,7 +79,9 @@ Nexgile Code 1.149 is built on Visual Studio Code 1.149 and ships with version 3
 
 **Are the changed lines tested?** With **Changed-line coverage** on (it is off by default), a finished task shows which of the lines it changed no test runs, and **Write tests for these** has the agent cover exactly those.
 
-**Review findings in the editor.** What \`/review\` and \`/security-review\` find shows as comments on the lines concerned, each with **Fix this**, **Ask in chat** and **Dismiss**, and exports as Markdown or SARIF.
+**A failing test first.** Turn on **Settings > Agent Workflow > Test-First** (off by default), and in new chats the agent cannot change production code until a test that shows the problem has run and failed; the same test must then pass after the fix. The chat shows red, then green, and **Prove the test** checks that the test fails without the fix. **Test Integrity Check**, also off by default, lists the tests a task deleted, skipped or loosened.
+
+**Review findings in the editor.** What \`/review\` and \`/security-review\` find shows as comments on the lines concerned, each with **Fix this**, **Ask in chat** and **Dismiss**, and exports as Markdown or SARIF. A review with findings ends by asking what to fix, and a comment turns Fixed once the fix you asked for changes its lines, and opens again if you undo it.
 
 **Find in chat.** **Ctrl+F** (**⌘F** on a Mac) searches the whole conversation, folded parts included, in the chat, the Agent Manager and Threads. History can search inside your chats, and a message's menu has **Copy link**.
 
