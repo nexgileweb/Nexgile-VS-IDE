@@ -37,13 +37,13 @@ const releases = new Map<string, INexgileRelease>([
 		title: 'Nexgile Code 1.149',
 		intro: `Release date: December 2026
 
-Nexgile Code 1.149 is built on Visual Studio Code 1.149 and ships with version 3.6.179 of the Nexgile Code agent. These notes cover what has changed since Nexgile Code 1.145.`,
+Nexgile Code 1.149 is built on Visual Studio Code 1.149 and ships with version 3.6.180 of the Nexgile Code agent. These notes cover what has changed since Nexgile Code 1.145.`,
 		highlights: [
 			{ icon: 'versions', title: 'Built on Visual Studio Code 1.149', description: 'The editor moves from the Visual Studio Code 1.145 base to 1.149 and picks up the editor, Markdown, browser and performance improvements made in between.' },
 			{ icon: 'file-pdf', title: 'A PDF viewer', description: 'PDF files open in a read-only viewer with find, an outline, zoom and text selection, and a changed PDF opens side by side in Source Control.' },
-			{ icon: 'type-hierarchy', title: 'Cortex on NxGraph 2.13.0', description: 'Cortex now reads many more languages the way their compilers do, takes in upstream CodeGraph\'s fixes through December 5, and its heavy tabs no longer hold up the chat on a big repository.' },
+			{ icon: 'attach', title: 'Attach any file', description: 'PDFs, Word and Excel files, slides, e-mails, ZIP archives, logs, videos, audio and pictures go with a message, with credentials removed.' },
 			{ icon: 'git-pull-request', title: 'Pull requests beyond GitHub', description: 'The agent reads, opens, comments on and merges pull requests and issues on GitLab, Azure DevOps and Bitbucket, and asks before anything it posts or merges.' },
-			{ icon: 'sparkle', title: 'New models', description: 'Claude Fable 5.2, GPT-6.2 Sol and Astra, Gemini 4 Hydrogen, Neon and Carbon, Kimi K3.1 Pro and MiniMax M4 are ready to pick in their providers.' },
+			{ icon: 'shield', title: 'A check for secrets before sending', description: 'What goes to an AI provider is checked on your machine for keys, tokens and passwords, and when one is found nothing is sent until you choose what goes.' },
 		],
 		details: `## Nexgile Code IDE
 
@@ -57,19 +57,41 @@ Nexgile Code 1.149 is built on Visual Studio Code 1.149 and ships with version 3
 
 **The agent's alerts, from the IDE.** Nexgile Code now shows the agent's desktop notifications itself, under its own name and icon, also from a remote window (SSH, WSL, a container), where there were none. Each alert stays until it is answered, clicked or seen, so clicking one leaves the alerts of your other conversations in place.
 
+**Menus in full.** The **...** menu of a Source Control, Outline or Timeline pane, submenus and the terminal's **Launch Profile** list are no longer cut off or hidden in the Nexgile themes.
+
 **Performance.** Nexgile Code uses much less CPU while idle, and memory leaks in tasks, source control, the Problems view and test results are fixed.
 
-**Linux.** On Wayland, keyboard shortcuts follow the keyboard layout the compositor reports, so they run the right commands on non-US layouts. Set \`keyboard.waylandKeymap\` to \`false\` and restart to go back.
+**Linux.** On Wayland, keyboard shortcuts follow the keyboard layout the compositor reports, so they run the right commands on non-US layouts. Set \`keyboard.waylandKeymap\` to \`false\` and restart to go back. Desktop notifications show their text as written, \`<\` and \`&\` included.
 
 **To try (experimental).** Drawing the editor with the GPU (\`editor.experimentalGpuAcceleration\`), faster syntax highlighting built with WebAssembly (\`editor.textMateWebAssembly\`, then **Developer: Reload Window**), a faster diff algorithm (\`diffEditor.diffAlgorithm\` set to \`advanced-wasm\`), a **+** button in the tab bar for a new file (\`workbench.editor.newTabButton\`), and rounder, roomier panels (\`workbench.sizeCustomizations\`).
 
 **Supported systems.** Running Nexgile Code on macOS Ventura and Sonoma, and on 32-bit ARM Linux, is deprecated.
 
-## Nexgile Code agent 3.6.179
+## Nexgile Code agent 3.6.180
+
+**Attach any file.** The paperclip under the chat box, a drop or a paste attaches PDFs, Word documents, spreadsheets, slides, e-mails, ZIP archives, logs, HAR captures, videos, audio and pictures. Each file is copied into the chat's own storage, never into your project, and the model gets its text with credentials removed; a video goes as key frames with a transcript. **Files in this chat** in the chat's menu lists them all.
+
+**A check for secrets before sending.** Your message, the files you mention, tool results and the agent's instructions are checked on your machine for API keys, tokens, passwords and private keys. When something is found, nothing is sent until you choose **Mask and send**, **Leave out and send** or **Don't send**. Email addresses, phone numbers, payment cards, IBANs and national ID numbers can be turned on in Settings. Detection is best effort, so keep secrets out of files the agent reads where you can.
+
+**An advisor when the agent gets stuck.** Pick one of your saved profiles under **Settings > Providers > Model routing**, and after repeated mistakes or the same failing test Nexgile asks that model for advice and hands it back to the agent in the same task. You can also ask with \`/advisor\`. With no advisor chosen nothing changes.
+
+**Requirements kept in step with the code.** Approve a spec's requirements, and Nexgile keeps each acceptance criterion's status (Satisfied, Missing, Contradicted or Not yet verified) current as the code changes, in the **Requirement Status** panel and on the criteria themselves. **Check Spec Against Code** checks a spec on demand and shows the lines behind each answer.
+
+**Are the changed lines tested?** With **Changed-line coverage** on (it is off by default), a finished task shows which of the lines it changed no test runs, and **Write tests for these** has the agent cover exactly those.
+
+**Review findings in the editor.** What \`/review\` and \`/security-review\` find shows as comments on the lines concerned, each with **Fix this**, **Ask in chat** and **Dismiss**, and exports as Markdown or SARIF.
+
+**Find in chat.** **Ctrl+F** (**⌘F** on a Mac) searches the whole conversation, folded parts included, in the chat, the Agent Manager and Threads. History can search inside your chats, and a message's menu has **Copy link**.
+
+**Deep research.** \`/deep-research\` and a question sends researchers through the web, your code and public repositories in the background and brings a cited report back into the chat. A card shows the scope and the token budget before anything runs.
+
+**Screens that look designed.** In a project with screen files, the agent follows your own design tokens and keeps text readable and buttons tappable. \`/critique\` reviews a screen, \`/polish\` fixes its spacing and contrast, and **Nexgile Code: Design Debt Report** counts the values written in place of a token.
+
+**Disk space in view.** **Settings > Storage** shows what Nexgile keeps on this computer and cleans it up. Repository caches unused for 30 days and browser captures older than 60 days are removed automatically, never one a chat is using; each limit can be changed or turned off there.
 
 **New models.** Claude Fable 5.2 is offered with Anthropic, Amazon Bedrock, Google Vertex, OpenRouter and Vercel AI Gateway; GPT-6.2 Sol and Astra and GPT-6.1 Terra with OpenAI and Codex; Gemini 4 Hydrogen, Neon and Carbon with the Gemini API and Vertex; Kimi K3.1 Pro with Moonshot, Fireworks and Baseten; and MiniMax M4. Providers whose default model is no longer served now start on a current one (OpenAI and Codex on GPT-6.2 Sol, Moonshot on Kimi K3.1 Pro, MiniMax on MiniMax M4), and retired models are marked deprecated. Claude Opus 5.5 now runs at medium effort by default, as Anthropic advises for it, so it thinks less and finishes sooner; a profile with an effort saved keeps it.
 
-**Cortex runs on NxGraph 2.13.0.** Pascal and Delphi, Scala, Ruby, Solidity, COBOL, PowerShell, Metal, Java and C# are now read and linked the way their own compilers resolve them, C and C++ calls land on the right overload, SQL files are read statement by statement, and Kotlin, Dart, Groovy, ABAP, R, Luau, Nix, Objective-C, Erlang, Elixir, Go, Bash and Terraform resolve far more calls, fields and types. Upstream CodeGraph's resolution, indexing and file-watcher fixes through December 5, 2026 are merged in, and a sensitive folder such as \`~/.ssh\` can no longer be reached as a project from a path inside it. Rebuild each project's index once with **Build Cortex Index**: until then the agent knows the index is out of date and falls back to reading files where a link is missing.
+**Cortex runs on NxGraph 2.13.1.** Pascal and Delphi, Scala, Ruby, Solidity, COBOL, PowerShell, Metal, Java and C# are now read and linked the way their own compilers resolve them, C and C++ calls land on the right overload, SQL files are read statement by statement, and Kotlin, Dart, Groovy, ABAP, R, Luau, Nix, Objective-C, Erlang, Elixir, Go, Bash and Terraform resolve far more calls, fields and types. Upstream CodeGraph's resolution, indexing and file-watcher fixes through December 5, 2026 are merged in, more Zig, Perl and Luau calls are linked, and a sensitive folder such as \`~/.ssh\` can no longer be reached as a project from a path inside it. Rebuild each project's index once with **Build Cortex Index**: until then the agent knows the index is out of date and falls back to reading files where a link is missing.
 
 **Pull requests and issues on GitLab, Azure DevOps and Bitbucket.** The agent reads a pull request, its diff or an issue, and opens, edits, comments on or merges a pull request on GitLab (gitlab.com and your own server), Azure DevOps (Services and Server) and Bitbucket (Cloud and Data Center), as it does on GitHub. Anything that posts or merges asks first, with the host, the repository, the number and the very text it would post. **Nexgile Code: Sign in to a Code Host** keeps the sign-in, \`/review\` and \`/security-review\` read pull requests on every host, Threads work with them, and Greenfield builds on GitLab and Azure DevOps.
 
@@ -81,7 +103,7 @@ Nexgile Code 1.149 is built on Visual Studio Code 1.149 and ships with version 3
 
 **Threads you can follow.** A thread's pane says what it is doing now with a live clock and shows its tokens, context and cost, Claude's thinking shows live in threads and in the chat, and each queued message has **Send now**.
 
-**Import a conversation.** **Import Conversations** continues a chat from another AI tool in a new Nexgile chat: ChatGPT and claude.ai data exports, ChatGPT and Gemini share links, Claude Code sessions, GitHub Copilot Chat exports, Markdown, plain text or pasted text. Nothing in the other tool changes.
+**Import a conversation.** **Import Conversations** continues a chat from another AI tool in a new Nexgile chat: ChatGPT and claude.ai data exports, ChatGPT and Gemini share links, Claude Code sessions, GitHub Copilot Chat and Kiro exports, Markdown, plain text or pasted text. Nothing in the other tool changes.
 
 **Desktop notifications.** When a task is ready to review or waits for your answer or approval while its chat is not in front of you, Nexgile Code shows a desktop notification saying what waits ("Approve: create hello.txt"); clicking it opens that conversation, and it is taken back once answered. Turn it off, or send a test notification, in **Settings > Notifications**.
 
