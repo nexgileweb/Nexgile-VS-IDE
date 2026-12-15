@@ -37,7 +37,7 @@ const releases = new Map<string, INexgileRelease>([
 		title: 'Nexgile Code 1.149',
 		intro: `Release date: December 2026
 
-Nexgile Code 1.149 is built on Visual Studio Code 1.149 and ships with version 3.6.181 of the Nexgile Code agent. These notes cover what has changed since Nexgile Code 1.145.`,
+Nexgile Code 1.149 is built on Visual Studio Code 1.149 and ships with version 3.6.182 of the Nexgile Code agent. These notes cover what has changed since Nexgile Code 1.145.`,
 		highlights: [
 			{ icon: 'versions', title: 'Built on Visual Studio Code 1.149', description: 'The editor moves from the Visual Studio Code 1.145 base to 1.149 and picks up the editor, Markdown, browser and performance improvements made in between.' },
 			{ icon: 'file-pdf', title: 'A PDF viewer', description: 'PDF files open in a read-only viewer with find, an outline, zoom and text selection, and a changed PDF opens side by side in Source Control.' },
@@ -67,11 +67,13 @@ Nexgile Code 1.149 is built on Visual Studio Code 1.149 and ships with version 3
 
 **Supported systems.** Running Nexgile Code on macOS Ventura and Sonoma, and on 32-bit ARM Linux, is deprecated.
 
-## Nexgile Code agent 3.6.181
+## Nexgile Code agent 3.6.182
 
 **Attach any file.** The paperclip under the chat box, a drop or a paste attaches PDFs, Word documents, spreadsheets, slides, e-mails, ZIP archives, logs, HAR captures, videos, audio and pictures. Each file is copied into the chat's own storage, never into your project, and the model gets its text with credentials removed; a video goes as key frames with a transcript. **Files in this chat** in the chat's menu lists them all, and a forked chat keeps copies of its own.
 
 **A check for secrets before sending.** Your message, the files you mention, tool results and the agent's instructions are checked on your machine for API keys, tokens, passwords and private keys. When something is found, nothing is sent until you choose **Mask and send**, **Leave out and send** or **Don't send**. Email addresses, phone numbers, payment cards, IBANs and national ID numbers can be turned on in Settings. Detection is best effort, so keep secrets out of files the agent reads where you can.
+
+**The sandbox on Windows.** With the sandbox on, each command the agent runs on Windows can now write only to the workspace and the writable folders you add, and **Block network access** blocks its connections, as on macOS and Linux. Windows 11 24H2 and later use Windows process containers; on earlier Windows and on Windows Server, an administrator sets it up once with **Set up** on the Windows row of **Settings > Sandbox**. Until Windows is ready, that row says why, and commands are refused rather than run unconfined. **Nexgile Code: Test the Sandbox** checks it in a throwaway folder. The sandbox stays off by default.
 
 **An advisor when the agent gets stuck.** Pick one of your saved profiles under **Settings > Providers > Model routing**, and after repeated mistakes or the same failing test Nexgile asks that model for advice and hands it back to the agent in the same task. You can also ask with \`/advisor\`. With no advisor chosen nothing changes.
 
@@ -87,11 +89,11 @@ Nexgile Code 1.149 is built on Visual Studio Code 1.149 and ships with version 3
 
 **Deep research.** \`/deep-research\` and a question sends researchers through the web, your code and public repositories in the background and brings a cited report back into the chat. A card shows the scope and the token budget before anything runs.
 
-**Screens that look designed.** In a project with screen files, the agent follows your own design tokens and keeps text readable and buttons tappable. \`/critique\` reviews a screen, \`/polish\` fixes its spacing and contrast, and **Nexgile Code: Design Debt Report** counts the values written in place of a token.
+**Screens that look designed.** In a project with screen files, the agent follows your own design tokens and keeps text readable and buttons tappable. \`/critique\` reviews a screen, \`/polish\` fixes its spacing and contrast, and **Nexgile Code: Design Debt Report** counts the values written in place of a token. A design command's scope holds for the whole task: \`/polish pages/pricing.html spacing only\` changes spacing alone, and what it finds outside that waits under **Seen, not changed** for you to pick.
 
 **Disk space in view.** **Settings > Storage** shows what Nexgile keeps on this computer and cleans it up. Repository caches unused for 30 days and browser captures older than 60 days are removed automatically, never one a chat is using; each limit can be changed or turned off there.
 
-**New models.** Claude Fable 5.2 is offered with Anthropic, Amazon Bedrock, Google Vertex, OpenRouter and Vercel AI Gateway; GPT-6.2 Sol and Astra and GPT-6.1 Terra with OpenAI and Codex; Gemini 4 Hydrogen, Neon and Carbon with the Gemini API and Vertex; Kimi K3.1 Pro with Moonshot, Fireworks and Baseten; and MiniMax M4. Providers whose default model is no longer served now start on a current one (OpenAI and Codex on GPT-6.2 Sol, Moonshot on Kimi K3.1 Pro, MiniMax on MiniMax M4), and retired models are marked deprecated. Claude Opus 5.5 now runs at medium effort by default, as Anthropic advises for it, so it thinks less and finishes sooner; a profile with an effort saved keeps it.
+**New models.** Claude Fable 5.2 is offered with Anthropic, Amazon Bedrock, Google Vertex, OpenRouter and Vercel AI Gateway; GPT-6.3 Astra, GPT-6.2 Sol and Astra and GPT-6.1 Terra with OpenAI and Codex; Gemini 4 Hydrogen, Neon and Carbon with the Gemini API and Vertex; Kimi K3.1 Pro with Moonshot, Fireworks and Baseten, and its faster Highspeed variant with Moonshot; GLM-5.4 with Z.ai and Baseten; and MiniMax M4. The reasoning effort picked for GLM now reaches Z.ai. Providers whose default model is no longer served now start on a current one (OpenAI and Codex on GPT-6.2 Sol, Moonshot on Kimi K3.1 Pro, MiniMax on MiniMax M4), and retired models are marked deprecated. Claude Opus 5.5 now runs at medium effort by default, as Anthropic advises for it, so it thinks less and finishes sooner; a profile with an effort saved keeps it.
 
 **Cortex runs on NxGraph 2.13.1.** Pascal and Delphi, Scala, Ruby, Solidity, COBOL, PowerShell, Metal, Java and C# are now read and linked the way their own compilers resolve them, C and C++ calls land on the right overload, SQL files are read statement by statement, and Kotlin, Dart, Groovy, ABAP, R, Luau, Nix, Objective-C, Erlang, Elixir, Go, Bash and Terraform resolve far more calls, fields and types. Upstream CodeGraph's resolution, indexing and file-watcher fixes through December 5, 2026 are merged in, more Zig, Perl and Luau calls are linked, and a sensitive folder such as \`~/.ssh\` can no longer be reached as a project from a path inside it. Rebuild each project's index once with **Build Cortex Index**: until then the agent knows the index is out of date and falls back to reading files where a link is missing.
 
