@@ -355,7 +355,7 @@ class AskVSCodeCopilot extends Action2 {
 	}
 }
 
-// Nexgile: the "Ask @vscode" Help-menu entry is a native chat surface. Gate on product.defaultChatAgent.
+// Nxgyle: the "Ask @vscode" Help-menu entry is a native chat surface. Gate on product.defaultChatAgent.
 if (product.defaultChatAgent) {
 	MenuRegistry.appendMenuItem(MenuId.MenubarHelpMenu, {
 		command: {

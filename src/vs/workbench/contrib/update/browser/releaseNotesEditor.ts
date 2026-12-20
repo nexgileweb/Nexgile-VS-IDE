@@ -48,7 +48,7 @@ import { AccessibilityVerbositySettingId } from '../../accessibility/browser/acc
 import { AccessibilityCommandId } from '../../accessibility/common/accessibilityCommands.js';
 import { RUN_ONBOARDING_TRYOUT_COMMAND_ID } from '../../onboarding/common/onboardingTryout.js';
 import { ReleaseNotesTryouts } from './releaseNotesTryouts.js';
-import { getNexgileReleaseNotes } from '../common/nexgileReleaseNotes.js';
+import { getNxgyleReleaseNotes } from '../common/nxgyleReleaseNotes.js';
 import { indexReleaseNotesContent, initializeReleaseNotesTelemetry, ReleaseNotesSource, ReleaseNotesTelemetry } from './releaseNotesTelemetry.js';
 import { IHostService } from '../../../services/host/browser/host.js';
 import { ILifecycleService } from '../../../services/lifecycle/common/lifecycle.js';
@@ -156,8 +156,8 @@ export class ReleaseNotesManager extends Disposable {
 				return dirname(currentFileUri);
 			}
 		}
-		// Nexgile: relative links in the bundled release notes resolve against Nexgile's release notes page.
-		return URI.parse(this._productService.releaseNotesUrl ?? 'https://nexgile.com/release-notes');
+		// Nxgyle: relative links in the bundled release notes resolve against Nxgyle's release notes page.
+		return URI.parse(this._productService.releaseNotesUrl ?? 'https://nxgyle.ai/release-notes');
 	}
 
 	public async show(version: string, useCurrentFile: boolean, source: ReleaseNotesSource = 'other'): Promise<boolean> {
@@ -198,7 +198,7 @@ export class ReleaseNotesManager extends Disposable {
 		const codeBlocks: IReleaseNotesCodeBlock[] = [];
 		let html: string;
 		try {
-			// Nexgile: the bundled release notes carry no images of their own, so nothing is resolved
+			// Nxgyle: the bundled release notes carry no images of their own, so nothing is resolved
 			// against code.visualstudio.com's media.
 			html = await this.renderBody({ text: releaseNotes.text, base, mediaBaseUrl: undefined, isPreview: useCurrentFile }, tryouts, codeBlocks, telemetry);
 		} catch (error) {
@@ -220,7 +220,7 @@ export class ReleaseNotesManager extends Disposable {
 		if (this._currentReleaseNotes) {
 			this._currentReleaseNotes.setWebviewTitle(title);
 		} else {
-			// Nexgile: the tab shows the product's own icon, not the VS Code logo.
+			// Nxgyle: the tab shows the product's own icon, not the VS Code logo.
 			const productIcon = FileAccess.asBrowserUri('vs/workbench/browser/media/code-icon.svg');
 			this._currentReleaseNotes = this._webviewWorkbenchService.openWebview(
 				{
@@ -440,9 +440,9 @@ export class ReleaseNotesManager extends Disposable {
 					const file = this._codeEditorService.getActiveCodeEditor()?.getModel()?.getValue();
 					text = file ? file.substring(file.indexOf('#')) : undefined;
 				} else {
-					// Nexgile: this build's own release notes (see nexgileReleaseNotes.ts), not VS Code's
+					// Nxgyle: this build's own release notes (see nxgyleReleaseNotes.ts), not VS Code's
 					// from code.visualstudio.com.
-					text = getNexgileReleaseNotes(version);
+					text = getNxgyleReleaseNotes(version);
 				}
 			} catch {
 				throw new Error('Failed to fetch release notes');

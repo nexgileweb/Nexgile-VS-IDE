@@ -32,7 +32,7 @@ export function shouldGenerateNodeCompileCache(platform: string, arch: string, p
 		return false;
 	}
 
-	// Nexgile: Windows x64 only, as before VS Code 1.145. Upstream re-enabled the
+	// Nxgyle: Windows x64 only, as before VS Code 1.145. Upstream re-enabled the
 	// macOS and Linux caches for Microsoft's own Electron builds (product
 	// `electronArtifactFeed`), whose runtime fixes portable caching with the eager
 	// and read-only options. This product packages the public Electron release

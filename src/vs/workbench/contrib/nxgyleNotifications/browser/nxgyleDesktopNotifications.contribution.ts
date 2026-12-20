@@ -10,10 +10,10 @@ import { ILogService } from '../../../../platform/log/common/log.js';
 import { FocusMode } from '../../../../platform/native/common/native.js';
 import { IWorkbenchContribution, registerWorkbenchContribution2, WorkbenchPhase } from '../../../common/contributions.js';
 import { IHostService } from '../../../services/host/browser/host.js';
-import { NexgileDesktopNotifications, NEXGILE_CLEAR_DESKTOP_NOTIFICATION_COMMAND, NEXGILE_SHOW_DESKTOP_NOTIFICATION_COMMAND } from '../common/nexgileDesktopNotifications.js';
+import { NxgyleDesktopNotifications, NXGYLE_CLEAR_DESKTOP_NOTIFICATION_COMMAND, NXGYLE_SHOW_DESKTOP_NOTIFICATION_COMMAND } from '../common/nxgyleDesktopNotifications.js';
 
 /**
- * The workbench side of the Nexgile Code agent's desktop notifications
+ * The workbench side of the Nxgyle Code agent's desktop notifications
  * (Nexgile-CodingAgent#1260): the two commands its extension calls, on the host service's own
  * toasts. Those are the operating system's notifications under this application's name and icon,
  * so its notification permission and Do Not Disturb / Focus apply with nothing more to do here;
@@ -27,9 +27,9 @@ import { NexgileDesktopNotifications, NEXGILE_CLEAR_DESKTOP_NOTIFICATION_COMMAND
  * Registered before extensions start (`BlockStartup`), so that the extension finds the commands
  * whenever it first looks.
  */
-class NexgileDesktopNotificationsContribution extends Disposable implements IWorkbenchContribution {
+class NxgyleDesktopNotificationsContribution extends Disposable implements IWorkbenchContribution {
 
-	static readonly ID = 'workbench.contrib.nexgileDesktopNotifications';
+	static readonly ID = 'workbench.contrib.nxgyleDesktopNotifications';
 
 	constructor(
 		@IHostService hostService: IHostService,
@@ -37,17 +37,17 @@ class NexgileDesktopNotificationsContribution extends Disposable implements IWor
 	) {
 		super();
 
-		const notifications = this._register(new NexgileDesktopNotifications({
+		const notifications = this._register(new NxgyleDesktopNotifications({
 			get hasFocus() { return hostService.hasFocus; },
 			showToast: (options, token) => hostService.showToast(options, token),
 			requestAttention: () => hostService.focus(mainWindow, { mode: FocusMode.Notify }),
 			focusWindow: () => hostService.focus(mainWindow, { mode: FocusMode.Force }),
-			logError: message => logService.error(`[Nexgile desktop notifications] ${message}`),
+			logError: message => logService.error(`[Nxgyle desktop notifications] ${message}`),
 		}));
 
-		this._register(CommandsRegistry.registerCommand(NEXGILE_SHOW_DESKTOP_NOTIFICATION_COMMAND, (_accessor, request: unknown) => notifications.show(request)));
-		this._register(CommandsRegistry.registerCommand(NEXGILE_CLEAR_DESKTOP_NOTIFICATION_COMMAND, (_accessor, id: unknown) => notifications.clear(id)));
+		this._register(CommandsRegistry.registerCommand(NXGYLE_SHOW_DESKTOP_NOTIFICATION_COMMAND, (_accessor, request: unknown) => notifications.show(request)));
+		this._register(CommandsRegistry.registerCommand(NXGYLE_CLEAR_DESKTOP_NOTIFICATION_COMMAND, (_accessor, id: unknown) => notifications.clear(id)));
 	}
 }
 
-registerWorkbenchContribution2(NexgileDesktopNotificationsContribution.ID, NexgileDesktopNotificationsContribution, WorkbenchPhase.BlockStartup);
+registerWorkbenchContribution2(NxgyleDesktopNotificationsContribution.ID, NxgyleDesktopNotificationsContribution, WorkbenchPhase.BlockStartup);

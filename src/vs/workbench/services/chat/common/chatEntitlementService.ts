@@ -749,7 +749,7 @@ export class ChatEntitlementService extends Disposable implements IChatEntitleme
 		} else {
 			// No ChatEntitlementContext (e.g. no defaultChatAgent in product.json).
 			// Set the context key directly as a fallback.
-			// Nexgile: with no default chat agent the native chat UI stays hidden; a policy gate
+			// Nxgyle: with no default chat agent the native chat UI stays hidden; a policy gate
 			// lifting its restriction (setForceHidden(false)) must not un-hide it.
 			ChatEntitlementContextKeys.Setup.hidden.bindTo(this.contextKeyService).set(hidden || !product.defaultChatAgent);
 		}

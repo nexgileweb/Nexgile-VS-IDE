@@ -21,7 +21,7 @@ export const recommendedDeps = [
 	'socat', // agent command sandboxing
 ];
 
-// NOTE (Nexgile fork): the x86_64 list below is re-baselined against what THIS
+// NOTE (Nxgyle fork): the x86_64 list below is re-baselined against what THIS
 // repo's CI actually produces, and no longer matches upstream's. Same cause as
 // the Debian list — see build/linux/debian/dep-lists.ts for the full write-up:
 // upstream compiles native modules in an old-glibc container, this fork

@@ -6,7 +6,7 @@
 import assert from 'assert';
 import { CancellationToken } from '../../../../../base/common/cancellation.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../../../base/test/common/utils.js';
-import { INexgileDesktopNotificationHost, NEXGILE_DESKTOP_NOTIFICATION_LIMITS, NexgileDesktopNotifications, parseNexgileDesktopNotificationRequest } from '../../common/nexgileDesktopNotifications.js';
+import { INxgyleDesktopNotificationHost, NXGYLE_DESKTOP_NOTIFICATION_LIMITS, NxgyleDesktopNotifications, parseNxgyleDesktopNotificationRequest } from '../../common/nxgyleDesktopNotifications.js';
 
 interface IShownToast {
 	readonly title: string;
@@ -19,7 +19,7 @@ interface IShownToast {
 }
 
 /** A window the test drives by hand: its toasts stay up until the test settles them or they are cancelled. */
-class TestHost implements INexgileDesktopNotificationHost {
+class TestHost implements INxgyleDesktopNotificationHost {
 	hasFocus = false;
 	supported = true;
 	readonly toasts: IShownToast[] = [];
@@ -74,48 +74,48 @@ class TestHost implements INexgileDesktopNotificationHost {
 /** Lets the promise chain of `show` run up to the toast. */
 const turn = () => new Promise<void>(resolve => setTimeout(resolve, 0));
 
-suite('Nexgile desktop notifications', () => {
+suite('Nxgyle desktop notifications', () => {
 	const store = ensureNoDisposablesAreLeakedInTestSuite();
 
 	function setup() {
 		const host = new TestHost();
-		const notifications = store.add(new NexgileDesktopNotifications(host));
+		const notifications = store.add(new NxgyleDesktopNotifications(host));
 		return { host, notifications };
 	}
 
 	suite('the request', () => {
 		test('is shown as plain single-line text', () => {
 			assert.deepStrictEqual(
-				parseNexgileDesktopNotificationRequest({ id: 'a', title: '  Fix the\tlogin\nform ', body: 'Approve:\r\nrun `npm test`\u0007' }),
+				parseNxgyleDesktopNotificationRequest({ id: 'a', title: '  Fix the\tlogin\nform ', body: 'Approve:\r\nrun `npm test`\u0007' }),
 				{ id: 'a', title: 'Fix the login form', body: 'Approve: run `npm test`' });
 		});
 
 		test('needs an id and a title, and nothing else', () => {
-			assert.deepStrictEqual(parseNexgileDesktopNotificationRequest({ id: 'a', title: 'T' }), { id: 'a', title: 'T' });
-			assert.deepStrictEqual(parseNexgileDesktopNotificationRequest({ id: 'a', title: 'T', body: '   ' }), { id: 'a', title: 'T' });
+			assert.deepStrictEqual(parseNxgyleDesktopNotificationRequest({ id: 'a', title: 'T' }), { id: 'a', title: 'T' });
+			assert.deepStrictEqual(parseNxgyleDesktopNotificationRequest({ id: 'a', title: 'T', body: '   ' }), { id: 'a', title: 'T' });
 			for (const value of [undefined, null, 'text', 42, [], {}, { id: 'a' }, { title: 'T' }, { id: '', title: 'T' }, { id: 7, title: 'T' }, { id: 'a', title: '' }, { id: 'a', title: ' \n ' }, { id: 'a', title: 9 }]) {
-				assert.strictEqual(parseNexgileDesktopNotificationRequest(value), undefined, JSON.stringify(value));
+				assert.strictEqual(parseNxgyleDesktopNotificationRequest(value), undefined, JSON.stringify(value));
 			}
 		});
 
 		test('ignores a body that is not text, and anything else it carries', () => {
 			assert.deepStrictEqual(
-				parseNexgileDesktopNotificationRequest({ id: 'a', title: 'T', body: { html: '<b>x</b>' }, silent: false, icon: 'file:///etc/passwd' }),
+				parseNxgyleDesktopNotificationRequest({ id: 'a', title: 'T', body: { html: '<b>x</b>' }, silent: false, icon: 'file:///etc/passwd' }),
 				{ id: 'a', title: 'T' });
 		});
 
 		test('is cut to what a notification can hold, by characters and not by halves of them', () => {
-			const { id, title, body } = NEXGILE_DESKTOP_NOTIFICATION_LIMITS;
+			const { id, title, body } = NXGYLE_DESKTOP_NOTIFICATION_LIMITS;
 			// One character that takes two UTF-16 code units: cut in half, it would show as a box.
 			const face = String.fromCodePoint(0x1F600);
-			const request = parseNexgileDesktopNotificationRequest({ id: 'a', title: face.repeat(title + 10), body: 'b'.repeat(body + 10) });
+			const request = parseNxgyleDesktopNotificationRequest({ id: 'a', title: face.repeat(title + 10), body: 'b'.repeat(body + 10) });
 			assert.ok(request);
 			assert.strictEqual(Array.from(request.title).length, title);
 			assert.ok(request.title.endsWith(face + '…'));
 			assert.strictEqual(request.body?.length, body);
 			assert.ok(request.body?.endsWith('b…'));
-			assert.strictEqual(parseNexgileDesktopNotificationRequest({ id: 'x'.repeat(id + 1), title: 'T' }), undefined);
-			assert.ok(parseNexgileDesktopNotificationRequest({ id: 'x'.repeat(id), title: 'T' }));
+			assert.strictEqual(parseNxgyleDesktopNotificationRequest({ id: 'x'.repeat(id + 1), title: 'T' }), undefined);
+			assert.ok(parseNxgyleDesktopNotificationRequest({ id: 'x'.repeat(id), title: 'T' }));
 		});
 	});
 
@@ -258,7 +258,7 @@ suite('Nexgile desktop notifications', () => {
 
 		test('no more than the limit wait at once: the oldest is cleared for one more', async () => {
 			const { host, notifications } = setup();
-			const { active } = NEXGILE_DESKTOP_NOTIFICATION_LIMITS;
+			const { active } = NXGYLE_DESKTOP_NOTIFICATION_LIMITS;
 			const shown: Promise<unknown>[] = [];
 			for (let index = 0; index < active + 3; index++) {
 				shown.push(notifications.show({ id: `n${index}`, title: `N${index}` }));

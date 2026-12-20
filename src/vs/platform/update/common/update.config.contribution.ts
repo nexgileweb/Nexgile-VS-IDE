@@ -100,8 +100,8 @@ configurationRegistry.registerConfiguration({
 				},
 			}
 		},
-		// Nexgile: the release notes and the post-install tooltip ship with the product
-		// (contrib/update/common/nexgileReleaseNotes.ts), so neither setting uses an online service.
+		// Nxgyle: the release notes and the post-install tooltip ship with the product
+		// (contrib/update/common/nxgyleReleaseNotes.ts), so neither setting uses an online service.
 		'update.showReleaseNotes': {
 			type: 'boolean',
 			default: true,

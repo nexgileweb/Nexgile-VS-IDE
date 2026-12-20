@@ -106,7 +106,7 @@ jobs:
         uses: ./.github/actions/save-pnpm-store
 
       - name: Select coding-agent edition
-        run: node scripts/select-nexgile-edition.mjs ${{ matrix.edition }}
+        run: node scripts/select-nxgyle-edition.mjs ${{ matrix.edition }}
 
       - name: Download built-in extensions
         run: node build/lib/builtInExtensions.ts
@@ -122,13 +122,13 @@ jobs:
         run: |
           set -e
           mkdir -p .build
-          tar -czf "$GITHUB_WORKSPACE/.build/NexgileCode-linux-x64$EDITION_SUFFIX.tar.gz" -C .. VSCode-linux-x64
+          tar -czf "$GITHUB_WORKSPACE/.build/NxgyleCode-linux-x64$EDITION_SUFFIX.tar.gz" -C .. VSCode-linux-x64
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: NexgileCode-linux-x64${{ env.EDITION_SUFFIX }}
-          path: .build/NexgileCode-linux-x64${{ env.EDITION_SUFFIX }}.tar.gz
+          name: NxgyleCode-linux-x64${{ env.EDITION_SUFFIX }}
+          path: .build/NxgyleCode-linux-x64${{ env.EDITION_SUFFIX }}.tar.gz
           retention-days: 30
 
       - name: Build .deb and .rpm installers
@@ -148,7 +148,7 @@ jobs:
       - name: Upload installers
         uses: actions/upload-artifact@v4
         with:
-          name: NexgileCodeSetup-linux-x64${{ env.EDITION_SUFFIX }}
+          name: NxgyleCodeSetup-linux-x64${{ env.EDITION_SUFFIX }}
           path: |
             .build/linux/deb/**/*.deb
             .build/linux/rpm/**/*.rpm
@@ -234,7 +234,7 @@ jobs:
         uses: ./.github/actions/save-pnpm-store
 
       - name: Select coding-agent edition
-        run: node scripts/select-nexgile-edition.mjs ${{ matrix.edition }}
+        run: node scripts/select-nxgyle-edition.mjs ${{ matrix.edition }}
 
       - name: Download built-in extensions
         run: node build/lib/builtInExtensions.ts
@@ -250,13 +250,13 @@ jobs:
         run: |
           set -e
           mkdir -p .build
-          tar -czf "$GITHUB_WORKSPACE/.build/NexgileCode-linux-arm64$EDITION_SUFFIX.tar.gz" -C .. VSCode-linux-arm64
+          tar -czf "$GITHUB_WORKSPACE/.build/NxgyleCode-linux-arm64$EDITION_SUFFIX.tar.gz" -C .. VSCode-linux-arm64
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: NexgileCode-linux-arm64${{ env.EDITION_SUFFIX }}
-          path: .build/NexgileCode-linux-arm64${{ env.EDITION_SUFFIX }}.tar.gz
+          name: NxgyleCode-linux-arm64${{ env.EDITION_SUFFIX }}
+          path: .build/NxgyleCode-linux-arm64${{ env.EDITION_SUFFIX }}.tar.gz
           retention-days: 30
 
       - name: Build .deb and .rpm installers
@@ -276,7 +276,7 @@ jobs:
       - name: Upload installers
         uses: actions/upload-artifact@v4
         with:
-          name: NexgileCodeSetup-linux-arm64${{ env.EDITION_SUFFIX }}
+          name: NxgyleCodeSetup-linux-arm64${{ env.EDITION_SUFFIX }}
           path: |
             .build/linux/deb/**/*.deb
             .build/linux/rpm/**/*.rpm

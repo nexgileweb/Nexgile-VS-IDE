@@ -5,7 +5,7 @@
 
 import * as vscode from 'vscode';
 import { Command } from '../commandManager';
-import { openInNexgilePreview } from '../preview/nexgilePreview';
+import { openInNxgylePreview } from '../preview/nxgylePreview';
 import { DynamicPreviewSettings, MarkdownPreviewManager } from '../preview/previewManager';
 import { TelemetryReporter } from '../telemetryReporter';
 
@@ -40,8 +40,8 @@ async function showPreview(
 
 	const resourceColumn = vscode.window.activeTextEditor?.viewColumn || vscode.ViewColumn.One;
 
-	// Nexgile: a Markdown file on disk opens in Nexgile Code's preview instead (see nexgilePreview.ts).
-	if (await openInNexgilePreview(resource)) {
+	// Nxgyle: a Markdown file on disk opens in Nxgyle Code's preview instead (see nxgylePreview.ts).
+	if (await openInNxgylePreview(resource)) {
 		return;
 	}
 
@@ -72,7 +72,7 @@ export class ShowPreviewCommand implements Command {
 	}
 
 	public async execute(mainUri?: vscode.Uri, allUris?: vscode.Uri[], previewSettings?: DynamicPreviewSettings) {
-		// Nexgile: one at a time, because Nexgile Code's preview is a single tab that moves to each
+		// Nxgyle: one at a time, because Nxgyle Code's preview is a single tab that moves to each
 		// file it is given; in turn, it ends on the last file every time.
 		for (const uri of Array.isArray(allUris) ? allUris : [mainUri]) {
 			await showPreview(this.#webviewManager, this.#telemetryReporter, uri, {

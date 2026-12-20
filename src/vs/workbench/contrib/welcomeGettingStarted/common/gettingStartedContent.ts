@@ -211,23 +211,23 @@ export const startEntries: GettingStartedStartEntryContent = [
 		}
 	},
 	{
-		id: 'nexgileDigitalWorkers',
-		title: localize('gettingStarted.nexgileDigitalWorkers.title', "Explore Digital Workers"),
-		description: localize('gettingStarted.nexgileDigitalWorkers.description', "Deploy 333+ AI-powered Digital Workers across your enterprise"),
+		id: 'nxgyleDigitalWorkers',
+		title: localize('gettingStarted.nxgyleDigitalWorkers.title', "Explore Digital Workers"),
+		description: localize('gettingStarted.nxgyleDigitalWorkers.description', "Deploy 333+ AI-powered Digital Workers across your enterprise"),
 		icon: Codicon.globe,
 		content: {
 			type: 'startEntry',
-			command: 'https://nexgile.com',
+			command: 'https://nxgyle.ai',
 		}
 	},
 	{
-		id: 'nexgilePortals',
-		title: localize('gettingStarted.nexgilePortals.title', "Enterprise Portals"),
-		description: localize('gettingStarted.nexgilePortals.description', "111+ industry-specific portals ready to deploy"),
+		id: 'nxgylePortals',
+		title: localize('gettingStarted.nxgylePortals.title', "Enterprise Portals"),
+		description: localize('gettingStarted.nxgylePortals.description', "111+ industry-specific portals ready to deploy"),
 		icon: Codicon.dashboard,
 		content: {
 			type: 'startEntry',
-			command: 'https://nexgile.com',
+			command: 'https://nxgyle.ai',
 		}
 	},
 ];
@@ -253,7 +253,7 @@ function createCopilotSetupStep(id: string, button: string, when: string, includ
 		description,
 		when: `${when} && !chatSetupHidden && !chatSetupDisabledInWorkspace`,
 		media: {
-			type: 'svg', altText: 'Nexgile Code Copilot multi file edits', path: 'multi-file-edits.svg'
+			type: 'svg', altText: 'Nxgyle Code Copilot multi file edits', path: 'multi-file-edits.svg'
 		},
 	};
 }
@@ -261,17 +261,17 @@ function createCopilotSetupStep(id: string, button: string, when: string, includ
 export const walkthroughs: GettingStartedWalkthroughContent = [
 	{
 		id: 'Setup',
-		title: localize('gettingStarted.setup.title', "Get started with Nexgile Code"),
+		title: localize('gettingStarted.setup.title', "Get started with Nxgyle Code"),
 		description: localize('gettingStarted.setup.description', "Set up your AI-powered development environment and start building"),
 		isFeatured: true,
 		icon: setupIcon,
 		when: '!isWeb',
-		walkthroughPageTitle: localize('gettingStarted.setup.walkthroughPageTitle', 'Setup Nexgile Code'),
+		walkthroughPageTitle: localize('gettingStarted.setup.walkthroughPageTitle', 'Setup Nxgyle Code'),
 		next: 'Beginner',
 		content: {
 			type: 'steps',
 			steps: [
-				// Nexgile: the "Use AI features with Copilot for free" setup steps belong to VS Code's native
+				// Nxgyle: the "Use AI features with Copilot for free" setup steps belong to VS Code's native
 				// chat agent, which this product does not ship — gate them on product.defaultChatAgent.
 				...(product.defaultChatAgent ? [
 					createCopilotSetupStep('CopilotSetupAnonymous', CopilotAnonymousButton, 'chatAnonymous && !chatSetupCompleted', true),
@@ -291,9 +291,9 @@ export const walkthroughs: GettingStartedWalkthroughContent = [
 				},
 				{
 					id: 'videoTutorial',
-					title: localize('gettingStarted.videoTutorial.title', "Explore Nexgile ecosystem"),
-					description: localize('gettingStarted.videoTutorial.description.interpolated', "Discover 333+ Digital Workers, 2K+ Intelligent Agents, and 111+ Enterprise Portals ready to deploy across your operations.\n{0}", Button(localize('watch', "Visit nexgile.com"), 'https://nexgile.com')),
-					media: { type: 'svg', altText: 'Nexgile Code Settings', path: 'learn.svg' },
+					title: localize('gettingStarted.videoTutorial.title', "Explore Nxgyle ecosystem"),
+					description: localize('gettingStarted.videoTutorial.description.interpolated', "Discover 333+ Digital Workers, 2K+ Intelligent Agents, and 111+ Enterprise Portals ready to deploy across your operations.\n{0}", Button(localize('watch', "Visit nxgyle.ai"), 'https://nxgyle.ai')),
+					media: { type: 'svg', altText: 'Nxgyle Code Settings', path: 'learn.svg' },
 				}
 			]
 		}
@@ -301,13 +301,13 @@ export const walkthroughs: GettingStartedWalkthroughContent = [
 
 	{
 		id: 'SetupWeb',
-		title: localize('gettingStarted.setupWeb.title', "Get Started with Nexgile Code for the Web"),
+		title: localize('gettingStarted.setupWeb.title', "Get Started with Nxgyle Code for the Web"),
 		description: localize('gettingStarted.setupWeb.description', "Set up your AI-powered development environment and start building"),
 		isFeatured: true,
 		icon: setupIcon,
 		when: 'isWeb',
 		next: 'Beginner',
-		walkthroughPageTitle: localize('gettingStarted.setupWeb.walkthroughPageTitle', 'Setup Nexgile Code Web'),
+		walkthroughPageTitle: localize('gettingStarted.setupWeb.walkthroughPageTitle', 'Setup Nxgyle Code Web'),
 		content: {
 			type: 'steps',
 			steps: [
@@ -333,10 +333,10 @@ export const walkthroughs: GettingStartedWalkthroughContent = [
 				{
 					id: 'extensionsWebWeb',
 					title: localize('gettingStarted.extensions.title', "Code with extensions"),
-					description: localize('gettingStarted.extensionsWeb.description.interpolated', "Extensions are Nexgile Code's power-ups. A growing number are becoming available in the web.\n{0}", Button(localize('browsePopularWeb', "Browse Popular Web Extensions"), 'command:workbench.extensions.action.showPopularExtensions')),
+					description: localize('gettingStarted.extensionsWeb.description.interpolated', "Extensions are Nxgyle Code's power-ups. A growing number are becoming available in the web.\n{0}", Button(localize('browsePopularWeb', "Browse Popular Web Extensions"), 'command:workbench.extensions.action.showPopularExtensions')),
 					when: 'workspacePlatform == \'webworker\'',
 					media: {
-						type: 'svg', altText: 'Nexgile Code extension marketplace with featured language extensions', path: 'extensions-web.svg'
+						type: 'svg', altText: 'Nxgyle Code extension marketplace with featured language extensions', path: 'extensions-web.svg'
 					},
 				},
 				{
@@ -361,13 +361,13 @@ export const walkthroughs: GettingStartedWalkthroughContent = [
 				{
 					id: 'commandPaletteTaskWeb',
 					title: localize('gettingStarted.commandPalette.title', "Unlock productivity with the Command Palette "),
-					description: localize('gettingStarted.commandPalette.description.interpolated', "Run commands without reaching for your mouse to accomplish any task in Nexgile Code.\n{0}", Button(localize('commandPalette', "Open Command Palette"), 'command:workbench.action.showCommands')),
+					description: localize('gettingStarted.commandPalette.description.interpolated', "Run commands without reaching for your mouse to accomplish any task in Nxgyle Code.\n{0}", Button(localize('commandPalette', "Open Command Palette"), 'command:workbench.action.showCommands')),
 					media: { type: 'svg', altText: 'Command Palette overlay for searching and executing commands.', path: 'commandPalette.svg' },
 				},
 				{
 					id: 'pickAFolderTask-WebWeb',
 					title: localize('gettingStarted.setup.OpenFolder.title', "Open up your code"),
-					description: localize('gettingStarted.setup.OpenFolderWeb.description.interpolated', "You're all set to start coding. You can open a local project or a remote repository to get your files into Nexgile Code.\n{0}\n{1}", Button(localize('openFolder', "Open Folder"), 'command:workbench.action.addRootFolder'), Button(localize('openRepository', "Open Repository"), 'command:remoteHub.openRepository')),
+					description: localize('gettingStarted.setup.OpenFolderWeb.description.interpolated', "You're all set to start coding. You can open a local project or a remote repository to get your files into Nxgyle Code.\n{0}\n{1}", Button(localize('openFolder', "Open Folder"), 'command:workbench.action.addRootFolder'), Button(localize('openRepository', "Open Repository"), 'command:remoteHub.openRepository')),
 					when: 'workspaceFolderCount == 0',
 					media: {
 						type: 'svg', altText: 'Explorer view showing buttons for opening folder and cloning repository.', path: 'openFolder.svg'
@@ -388,12 +388,12 @@ export const walkthroughs: GettingStartedWalkthroughContent = [
 	{
 		id: 'SetupAccessibility',
 		title: localize('gettingStarted.setupAccessibility.title', "Get Started with Accessibility Features"),
-		description: localize('gettingStarted.setupAccessibility.description', "Learn the tools and shortcuts that make Nexgile Code accessible. Note that some actions are not actionable from within the context of the walkthrough."),
+		description: localize('gettingStarted.setupAccessibility.description', "Learn the tools and shortcuts that make Nxgyle Code accessible. Note that some actions are not actionable from within the context of the walkthrough."),
 		isFeatured: true,
 		icon: setupIcon,
 		when: CONTEXT_ACCESSIBILITY_MODE_ENABLED.key,
 		next: 'Setup',
-		walkthroughPageTitle: localize('gettingStarted.setupAccessibility.walkthroughPageTitle', 'Setup Nexgile Code Accessibility'),
+		walkthroughPageTitle: localize('gettingStarted.setupAccessibility.walkthroughPageTitle', 'Setup Nxgyle Code Accessibility'),
 		content: {
 			type: 'steps',
 			steps: [
@@ -424,7 +424,7 @@ export const walkthroughs: GettingStartedWalkthroughContent = [
 				{
 					id: 'commandPaletteTaskAccessibility',
 					title: localize('gettingStarted.commandPaletteAccessibility.title', "Unlock productivity with the Command Palette "),
-					description: localize('gettingStarted.commandPaletteAccessibility.description.interpolated', "Run commands without reaching for your mouse to accomplish any task in Nexgile Code.\n{0}", Button(localize('commandPalette', "Open Command Palette"), 'command:workbench.action.showCommands')),
+					description: localize('gettingStarted.commandPaletteAccessibility.description.interpolated', "Run commands without reaching for your mouse to accomplish any task in Nxgyle Code.\n{0}", Button(localize('commandPalette', "Open Command Palette"), 'command:workbench.action.showCommands')),
 					media: { type: 'markdown', path: 'empty' },
 				},
 				{
@@ -504,20 +504,20 @@ export const walkthroughs: GettingStartedWalkthroughContent = [
 				{
 					id: 'settingsAndSync',
 					title: localize('gettingStarted.settings.title', "Tune your settings"),
-					description: localize('gettingStarted.settingsAndSync.description.interpolated', "Customize every aspect of Nexgile Code and [sync](command:workbench.userDataSync.actions.turnOn) customizations across devices.\n{0}", Button(localize('tweakSettings', "Open Settings"), 'command:toSide:workbench.action.openSettings')),
+					description: localize('gettingStarted.settingsAndSync.description.interpolated', "Customize every aspect of Nxgyle Code and [sync](command:workbench.userDataSync.actions.turnOn) customizations across devices.\n{0}", Button(localize('tweakSettings', "Open Settings"), 'command:toSide:workbench.action.openSettings')),
 					when: 'workspacePlatform != \'webworker\' && syncStatus != uninitialized',
 					completionEvents: ['onEvent:sync-enabled'],
 					media: {
-						type: 'svg', altText: 'Nexgile Code Settings', path: 'settings.svg'
+						type: 'svg', altText: 'Nxgyle Code Settings', path: 'settings.svg'
 					},
 				},
 				{
 					id: 'extensions',
 					title: localize('gettingStarted.extensions.title', "Code with extensions"),
-					description: localize('gettingStarted.extensions.description.interpolated', "Extensions are Nexgile Code's power-ups. They range from handy productivity hacks, expanding out-of-the-box features, to adding completely new capabilities.\n{0}", Button(localize('browsePopular', "Browse Popular Extensions"), 'command:workbench.extensions.action.showPopularExtensions')),
+					description: localize('gettingStarted.extensions.description.interpolated', "Extensions are Nxgyle Code's power-ups. They range from handy productivity hacks, expanding out-of-the-box features, to adding completely new capabilities.\n{0}", Button(localize('browsePopular', "Browse Popular Extensions"), 'command:workbench.extensions.action.showPopularExtensions')),
 					when: 'workspacePlatform != \'webworker\'',
 					media: {
-						type: 'svg', altText: 'Nexgile Code extension marketplace with featured language extensions', path: 'extensions.svg'
+						type: 'svg', altText: 'Nxgyle Code extension marketplace with featured language extensions', path: 'extensions.svg'
 					},
 				},
 				{

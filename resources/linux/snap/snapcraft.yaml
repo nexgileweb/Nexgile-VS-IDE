@@ -3,7 +3,7 @@ version: '@@VERSION@@'
 title: Visual Studio Code
 summary: Code editing. Redefined.
 description: |
-  Nexgile Code is a powerful code editor that combines the
+  Nxgyle Code is a powerful code editor that combines the
   simplicity of a code editor with what developers need for the core
   edit-build-debug cycle.
 contact: https://github.com/microsoft/vscode

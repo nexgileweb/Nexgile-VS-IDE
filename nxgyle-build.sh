@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Nexgile Code — Build Script
-# Usage: ./nexgile-build.sh [dev|prod|setup]
+# Nxgyle Code — Build Script
+# Usage: ./nxgyle-build.sh [dev|prod|setup]
 #   dev   — Development build (pnpm run watch)
 #   prod  — Production build (minified, packaged)
 #   setup — Install dependencies only
@@ -70,7 +70,7 @@ check_prereqs() {
 # ── Generate Icons ────────────────────────────────────────────────────
 
 generate_icons() {
-  info "Generating Nexgile Code icons..."
+  info "Generating Nxgyle Code icons..."
   node scripts/generate-icons.js
   ok "Icons generated"
 }
@@ -128,7 +128,7 @@ MODE="${1:-dev}"
 
 echo ""
 echo "  ╔══════════════════════════════════╗"
-echo "  ║      Nexgile Code Builder        ║"
+echo "  ║      Nxgyle Code Builder        ║"
 echo "  ╚══════════════════════════════════╝"
 echo ""
 
@@ -143,7 +143,7 @@ case "$MODE" in
     check_prereqs
     generate_icons
     install_deps
-    ok "Setup complete! Run './nexgile-build.sh dev' to start development."
+    ok "Setup complete! Run './nxgyle-build.sh dev' to start development."
     ;;
   *)
     echo "Usage: $0 [dev|prod|setup]"

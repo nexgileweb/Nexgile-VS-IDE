@@ -1,5 +1,5 @@
 param(
-    [string]$OutputPath = "Nexgile-IDE_Installation.docx"
+    [string]$OutputPath = "Nxgyle-IDE_Installation.docx"
 )
 
 $ErrorActionPreference = "Stop"
@@ -69,11 +69,11 @@ function Add-Spacer() {
 # Document content
 # ---------------------------------------------------------------------------
 
-Add-Heading "Nexgile Code IDE - Installation Guide (Windows EC2)" 1
-Add-Para "Audience: System administrators deploying Nexgile Code on a Windows EC2 instance."
+Add-Heading "Nxgyle Code IDE - Installation Guide (Windows EC2)" 1
+Add-Para "Audience: System administrators deploying Nxgyle Code on a Windows EC2 instance."
 Add-MixedPara @(
     @{text="Installer: "; bold=$true},
-    @{text=".build\win32-x64\user-setup\NexgileCodeSetup.exe"; code=$true}
+    @{text=".build\win32-x64\user-setup\NxgyleCodeSetup.exe"; code=$true}
 )
 Add-MixedPara @(
     @{text="Architecture: "; bold=$true},
@@ -106,36 +106,36 @@ Add-Spacer
 
 # 3. Transfer the installer
 Add-Heading "3. Transfer the Installer to the EC2 Instance" 1
-Add-Para "Pick one of the following methods to copy NexgileCodeSetup.exe onto the EC2 machine."
+Add-Para "Pick one of the following methods to copy NxgyleCodeSetup.exe onto the EC2 machine."
 Add-Spacer
 
 Add-Heading "Option A - Copy through the RDP session (simplest)" 2
 Add-Numbered "Before connecting, open the RDP client > Local Resources > More > check Drives, and select the local drive that contains the installer."
 Add-Numbered "Connect via RDP. Inside the EC2 session, open File Explorer; your local drive appears under This PC as a redirected drive."
-Add-Numbered "Copy NexgileCodeSetup.exe from the redirected drive into a folder on the EC2 machine, for example:"
-Add-Code "C:\Users\Administrator\Downloads\NexgileCodeSetup.exe"
+Add-Numbered "Copy NxgyleCodeSetup.exe from the redirected drive into a folder on the EC2 machine, for example:"
+Add-Code "C:\Users\Administrator\Downloads\NxgyleCodeSetup.exe"
 Add-Spacer
 
 Add-Heading "Option B - Transfer via Amazon S3 (recommended for repeatable deployments)" 2
 Add-Numbered "On the build machine, upload the installer to an S3 bucket your EC2 instance can read:"
-Add-Code "aws s3 cp `".build\win32-x64\user-setup\NexgileCodeSetup.exe`" s3://your-bucket/nexgile/NexgileCodeSetup.exe"
+Add-Code "aws s3 cp `".build\win32-x64\user-setup\NxgyleCodeSetup.exe`" s3://your-bucket/nxgyle/NxgyleCodeSetup.exe"
 Add-Numbered "On the EC2 instance (PowerShell), download it. The instance must have an IAM role with s3:GetObject on the bucket, or you must run aws configure first."
-Add-Code "aws s3 cp s3://your-bucket/nexgile/NexgileCodeSetup.exe `"$env:USERPROFILE\Downloads\NexgileCodeSetup.exe`""
+Add-Code "aws s3 cp s3://your-bucket/nxgyle/NxgyleCodeSetup.exe `"$env:USERPROFILE\Downloads\NxgyleCodeSetup.exe`""
 Add-Spacer
 
 Add-Heading "Option C - Direct HTTPS / pre-signed URL" 2
 Add-Numbered "Generate a pre-signed URL (expires in 1 hour) on the build machine:"
-Add-Code "aws s3 presign s3://your-bucket/nexgile/NexgileCodeSetup.exe --expires-in 3600"
+Add-Code "aws s3 presign s3://your-bucket/nxgyle/NxgyleCodeSetup.exe --expires-in 3600"
 Add-Numbered "On the EC2 instance, download with PowerShell:"
-Add-Code "Invoke-WebRequest -Uri `"<presigned-url>`" -OutFile `"$env:USERPROFILE\Downloads\NexgileCodeSetup.exe`""
+Add-Code "Invoke-WebRequest -Uri `"<presigned-url>`" -OutFile `"$env:USERPROFILE\Downloads\NxgyleCodeSetup.exe`""
 Add-Spacer
 
 # 4. Verify the installer
 Add-Heading "4. Verify the Installer (Optional but Recommended)" 1
 Add-Para "From an elevated PowerShell prompt on the EC2 instance, confirm size and Authenticode signature:"
 Add-Code @"
-Get-Item "$env:USERPROFILE\Downloads\NexgileCodeSetup.exe" | Select-Object Name,Length,LastWriteTime
-Get-AuthenticodeSignature "$env:USERPROFILE\Downloads\NexgileCodeSetup.exe" | Format-List Status,SignerCertificate,StatusMessage
+Get-Item "$env:USERPROFILE\Downloads\NxgyleCodeSetup.exe" | Select-Object Name,Length,LastWriteTime
+Get-AuthenticodeSignature "$env:USERPROFILE\Downloads\NxgyleCodeSetup.exe" | Format-List Status,SignerCertificate,StatusMessage
 "@
 Add-Para "Expected size is approximately 180 MB. Status NotSigned is expected for unsigned internal builds; for signed builds the Status should be Valid."
 Add-Spacer
@@ -147,28 +147,28 @@ Add-MixedPara @(
 Add-Spacer
 
 # 5. Install (interactive)
-Add-Heading "5. Install Nexgile Code (Interactive)" 1
-Add-Numbered "Double-click NexgileCodeSetup.exe in File Explorer."
+Add-Heading "5. Install Nxgyle Code (Interactive)" 1
+Add-Numbered "Double-click NxgyleCodeSetup.exe in File Explorer."
 Add-Numbered "If User Account Control prompts, click Yes (only required if Windows blocks the unsigned binary)."
 Add-Numbered "Accept the End User License Agreement when prompted."
 Add-Numbered "Confirm the install location. The default for the user installer is:"
-Add-Code "%LOCALAPPDATA%\Programs\Nexgile Code"
+Add-Code "%LOCALAPPDATA%\Programs\Nxgyle Code"
 Add-Numbered "On the Select Additional Tasks screen, recommended selections:"
 Add-Bullet "Create a desktop shortcut" 1
-Add-Bullet "Add Open with Nexgile Code action to Windows Explorer file context menu" 1
-Add-Bullet "Add Open with Nexgile Code action to Windows Explorer directory context menu" 1
-Add-Bullet "Register Nexgile Code as an editor for supported file types" 1
-Add-Bullet "Add to PATH (so 'nexgile' or 'code' command is available from the terminal)" 1
+Add-Bullet "Add Open with Nxgyle Code action to Windows Explorer file context menu" 1
+Add-Bullet "Add Open with Nxgyle Code action to Windows Explorer directory context menu" 1
+Add-Bullet "Register Nxgyle Code as an editor for supported file types" 1
+Add-Bullet "Add to PATH (so 'nxgyle' or 'code' command is available from the terminal)" 1
 Add-Numbered "Click Install. Wait until the progress bar completes (typically 1-3 minutes)."
-Add-Numbered "Leave Launch Nexgile Code checked and click Finish."
+Add-Numbered "Leave Launch Nxgyle Code checked and click Finish."
 Add-Spacer
 
 # 6. Install (silent / unattended)
 Add-Heading "6. Install Silently (Unattended Deployment)" 1
 Add-Para "For automated EC2 provisioning (User Data scripts, SSM Run Command, Ansible, etc.), use Inno Setup silent switches. Run from PowerShell:"
 Add-Code @"
-Start-Process -FilePath "$env:USERPROFILE\Downloads\NexgileCodeSetup.exe" `
-    -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/MERGETASKS=!runcode,addcontextmenufiles,addcontextmenufolders,associatewithfiles,addtopath','/LOG=C:\Windows\Temp\NexgileCodeSetup.log' `
+Start-Process -FilePath "$env:USERPROFILE\Downloads\NxgyleCodeSetup.exe" `
+    -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/MERGETASKS=!runcode,addcontextmenufiles,addcontextmenufolders,associatewithfiles,addtopath','/LOG=C:\Windows\Temp\NxgyleCodeSetup.log' `
     -Wait -PassThru | Select-Object ExitCode
 "@
 Add-Para "Common Inno Setup switches:"
@@ -191,8 +191,8 @@ Add-Heading "Sample EC2 User Data snippet (PowerShell)" 2
 Add-Code @"
 <powershell>
 `$ErrorActionPreference = 'Stop'
-`$installer = "`$env:TEMP\NexgileCodeSetup.exe"
-aws s3 cp s3://your-bucket/nexgile/NexgileCodeSetup.exe `$installer
+`$installer = "`$env:TEMP\NxgyleCodeSetup.exe"
+aws s3 cp s3://your-bucket/nxgyle/NxgyleCodeSetup.exe `$installer
 Start-Process -FilePath `$installer ``
     -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/MERGETASKS=!runcode,addtopath' ``
     -Wait
@@ -204,18 +204,18 @@ Add-Spacer
 # 7. Post-install verification
 Add-Heading "7. Post-Install Verification" 1
 Add-Numbered "Confirm the install directory exists:"
-Add-Code "Test-Path `"$env:LOCALAPPDATA\Programs\Nexgile Code\Nexgile Code.exe`""
+Add-Code "Test-Path `"$env:LOCALAPPDATA\Programs\Nxgyle Code\Nxgyle Code.exe`""
 Add-Numbered "Confirm the registry uninstall entry was created:"
-Add-Code "Get-ItemProperty HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\* | Where-Object DisplayName -like 'Nexgile Code*' | Select-Object DisplayName,DisplayVersion,InstallLocation"
+Add-Code "Get-ItemProperty HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\* | Where-Object DisplayName -like 'Nxgyle Code*' | Select-Object DisplayName,DisplayVersion,InstallLocation"
 Add-Numbered "Open a NEW PowerShell window (so PATH refreshes) and check the CLI is wired up:"
 Add-Code "code --version"
-Add-Numbered "Launch the IDE from Start Menu > Nexgile Code, or:"
-Add-Code "& `"$env:LOCALAPPDATA\Programs\Nexgile Code\Nexgile Code.exe`""
+Add-Numbered "Launch the IDE from Start Menu > Nxgyle Code, or:"
+Add-Code "& `"$env:LOCALAPPDATA\Programs\Nxgyle Code\Nxgyle Code.exe`""
 Add-Spacer
 
 # 8. First-run setup
 Add-Heading "8. First-Run Configuration" 1
-Add-Bullet "Sign in / activate the Nexgile Code AI extension when prompted (if your build ships the bundled Nexgile AI extension)."
+Add-Bullet "Sign in / activate the Nxgyle Code AI extension when prompted (if your build ships the bundled Nxgyle AI extension)."
 Add-Bullet "Open File > Preferences > Settings to confirm telemetry, update channel, and proxy settings match your environment."
 Add-Bullet "If the EC2 instance sits behind a corporate proxy, configure it under Settings > Application > Proxy, or set HTTPS_PROXY in the system environment."
 Add-Bullet "Install or pin any required workspace extensions through the Extensions view (Ctrl+Shift+X)."
@@ -238,42 +238,42 @@ Add-Code "`$env:Path = [System.Environment]::GetEnvironmentVariable('Path','User
 Add-Spacer
 
 Add-Heading "App fails to launch on a headless EC2 instance" 2
-Add-Para "Nexgile Code is a desktop GUI application; it must be started inside an interactive Windows session (RDP or console). It will not run as a Windows service."
+Add-Para "Nxgyle Code is a desktop GUI application; it must be started inside an interactive Windows session (RDP or console). It will not run as a Windows service."
 Add-Spacer
 
 Add-Heading "Antivirus quarantines the binary" 2
 Add-Para "Add an exclusion for the install directory in Windows Defender:"
-Add-Code "Add-MpPreference -ExclusionPath `"$env:LOCALAPPDATA\Programs\Nexgile Code`""
+Add-Code "Add-MpPreference -ExclusionPath `"$env:LOCALAPPDATA\Programs\Nxgyle Code`""
 Add-Spacer
 
 # 10. Upgrade
 Add-Heading "10. Upgrading to a New Build" 1
-Add-Para "Run the new NexgileCodeSetup.exe with the same install mode (interactive or silent). Inno Setup detects the existing per-user install via AppId and performs an in-place upgrade. User settings under %APPDATA%\Nexgile Code and %USERPROFILE%\.nexgile are preserved."
+Add-Para "Run the new NxgyleCodeSetup.exe with the same install mode (interactive or silent). Inno Setup detects the existing per-user install via AppId and performs an in-place upgrade. User settings under %APPDATA%\Nxgyle Code and %USERPROFILE%\.nxgyle are preserved."
 Add-Spacer
 
 # 11. Uninstall
 Add-Heading "11. Uninstall" 1
-Add-Para "Interactive: Settings > Apps > Installed apps > Nexgile Code > Uninstall."
+Add-Para "Interactive: Settings > Apps > Installed apps > Nxgyle Code > Uninstall."
 Add-Para "Silent:"
 Add-Code @"
 `$uninst = (Get-ItemProperty HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\* |
-           Where-Object DisplayName -like 'Nexgile Code*').UninstallString
+           Where-Object DisplayName -like 'Nxgyle Code*').UninstallString
 Start-Process -FilePath `$uninst -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART' -Wait
 "@
 Add-Para "User-level data and settings are NOT removed by the uninstaller. To purge them as well:"
 Add-Code @"
-Remove-Item -Recurse -Force "$env:APPDATA\Nexgile Code"
-Remove-Item -Recurse -Force "$env:USERPROFILE\.nexgile"
+Remove-Item -Recurse -Force "$env:APPDATA\Nxgyle Code"
+Remove-Item -Recurse -Force "$env:USERPROFILE\.nxgyle"
 "@
 Add-Spacer
 
 # 12. Reference
 Add-Heading "12. Reference" 1
-Add-MixedPara @( @{text="Installer artifact: "; bold=$true}, @{text=".build\win32-x64\user-setup\NexgileCodeSetup.exe"; code=$true} )
-Add-MixedPara @( @{text="Default install path: "; bold=$true}, @{text="%LOCALAPPDATA%\Programs\Nexgile Code"; code=$true} )
-Add-MixedPara @( @{text="User config path: "; bold=$true}, @{text="%APPDATA%\Nexgile Code"; code=$true} )
+Add-MixedPara @( @{text="Installer artifact: "; bold=$true}, @{text=".build\win32-x64\user-setup\NxgyleCodeSetup.exe"; code=$true} )
+Add-MixedPara @( @{text="Default install path: "; bold=$true}, @{text="%LOCALAPPDATA%\Programs\Nxgyle Code"; code=$true} )
+Add-MixedPara @( @{text="User config path: "; bold=$true}, @{text="%APPDATA%\Nxgyle Code"; code=$true} )
 Add-MixedPara @( @{text="Per-user (no admin): "; bold=$true}, @{text="Yes - uses Inno Setup user-mode installer (no UAC required for fresh install)."} )
-Add-MixedPara @( @{text="Publisher: "; bold=$true}, @{text="Nexgile (https://nexgile.com/)"} )
+Add-MixedPara @( @{text="Publisher: "; bold=$true}, @{text="Nxgyle (https://nxgyle.ai/)"} )
 Add-Spacer
 
 # ---------------------------------------------------------------------------
@@ -334,9 +334,9 @@ $nowIso = (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ")
 $coreXml = @"
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-  <dc:title>Nexgile IDE - Installation Guide</dc:title>
-  <dc:creator>Nexgile</dc:creator>
-  <cp:lastModifiedBy>Nexgile</cp:lastModifiedBy>
+  <dc:title>Nxgyle IDE - Installation Guide</dc:title>
+  <dc:creator>Nxgyle</dc:creator>
+  <cp:lastModifiedBy>Nxgyle</cp:lastModifiedBy>
   <dcterms:created xsi:type="dcterms:W3CDTF">$nowIso</dcterms:created>
   <dcterms:modified xsi:type="dcterms:W3CDTF">$nowIso</dcterms:modified>
 </cp:coreProperties>
@@ -347,7 +347,7 @@ Write-Xml "$tmp\docProps\core.xml" $coreXml
 $appXml = @'
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties" xmlns:vt="http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes">
-  <Application>Nexgile</Application>
+  <Application>Nxgyle</Application>
 </Properties>
 '@
 Write-Xml "$tmp\docProps\app.xml" $appXml

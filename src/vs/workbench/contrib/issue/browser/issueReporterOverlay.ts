@@ -821,7 +821,7 @@ export class IssueReporterOverlay {
 				void this.requestGeneratedTitle(desc);
 			}
 		}));
-		// Nexgile: the title is generated with a GitHub Copilot language model, which this product
+		// Nxgyle: the title is generated with a GitHub Copilot language model, which this product
 		// does not have (no `defaultChatAgent`); the button would do nothing, so it is not shown.
 		if (!product.defaultChatAgent) {
 			aiBtn.element.style.display = 'none';
@@ -1019,7 +1019,7 @@ export class IssueReporterOverlay {
 	}
 
 	private getAllSourceOptions(): { label: string; value: IssueSource }[] {
-		// Nexgile: the Agents Window is offered only with VS Code's native chat agent; this product has
+		// Nxgyle: the Agents Window is offered only with VS Code's native chat agent; this product has
 		// none and never opens that window, so its reports go to the product or an extension.
 		return [
 			{ label: product.nameLong || localize('vscode', "Visual Studio Code"), value: IssueSource.VSCode },

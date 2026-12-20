@@ -887,10 +887,10 @@ export const AGENTS_LAUNCHER_COMMAND_METADATA: ICommandMetadata = {
 /** Attaches a screenshot of the window of another app to chat. Desktop only; its keybinding can be made system-wide. */
 export const ATTACH_APP_WINDOW_SCREENSHOT_COMMAND_ID = 'workbench.action.chat.attachAppWindowScreenshot';
 export { AGENTS_WINDOW_TOTAL_SESSIONS_STORAGE_KEY } from '../../../../platform/chat/common/agentsWindowInvitation.js';
-// Nexgile: the "Agents window" / "Open in Agents" surfaces (the title-bar button, the Open Agents
+// Nxgyle: the "Agents window" / "Open in Agents" surfaces (the title-bar button, the Open Agents
 // Window command + keybinding, the chat-title-bar menu entries, and the handoff input tip) all key
 // off this shared precondition. This product ships no `defaultChatAgent` — AI is provided by the
-// bundled nexgile-code extension — so gate the precondition to always-false. (Setup.hidden alone is
+// bundled nxgyle-code extension — so gate the precondition to always-false. (Setup.hidden alone is
 // unreliable at runtime, the same reason the native chat view is gated structurally on the product.)
 export const OPEN_AGENTS_WINDOW_PRECONDITION = product.defaultChatAgent ? ContextKeyExpr.and(
 	ChatEntitlementContextKeys.Setup.hidden.negate(),

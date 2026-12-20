@@ -398,8 +398,8 @@ export class WorkspacesHistoryMainService extends Disposable implements IWorkspa
 		];
 
 		// Agents Window (hidden when AI features are disabled)
-		// Nexgile: the Agents window is VS Code's native chat agent surface, which this product does not
-		// ship (AI is provided by the bundled nexgile-code extension). Gate on product.defaultChatAgent:
+		// Nxgyle: the Agents window is VS Code's native chat agent surface, which this product does not
+		// ship (AI is provided by the bundled nxgyle-code extension). Gate on product.defaultChatAgent:
 		// the product's chat.disableAIFeatures default is applied in the workbench, not in this process.
 		if (product.defaultChatAgent && this.configurationService.getValue<boolean>(ChatAIDisabledSettingId) !== true) {
 			tasks.push({

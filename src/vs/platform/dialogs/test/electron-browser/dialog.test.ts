@@ -157,7 +157,7 @@ suite('Dialog', () => {
 		);
 	});
 
-	test('omits Copilot versions when the product has no default chat agent (Nexgile)', () => {
+	test('omits Copilot versions when the product has no default chat agent (Nxgyle)', () => {
 		const productService: IProductService = {
 			_serviceBrand: undefined,
 			...product,

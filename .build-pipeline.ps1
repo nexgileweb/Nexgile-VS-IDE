@@ -1,4 +1,4 @@
-# Nexgile VS IDE - Windows entry point (thin wrapper)
+# Nxgyle VS IDE - Windows entry point (thin wrapper)
 # ----------------------------------------------------------------------
 # The build logic is cross-platform in .build-pipeline.mjs (Node), which runs
 # on Windows, macOS, and Linux. This wrapper preserves the familiar Windows
@@ -15,7 +15,7 @@
 #
 # Prerequisites (per build machine):
 #   1. Node.js 24.x (see .nvmrc). Either install system-wide, or extract a
-#      portable copy and point $env:NEXGILE_NODE_DIR at it before running this.
+#      portable copy and point $env:NXGYLE_NODE_DIR at it before running this.
 #      The driver installs the pnpm version package.json pins when it is missing.
 #   2. Visual Studio Build Tools 2022 with:
 #        - Microsoft.VisualStudio.Workload.VCTools
@@ -23,7 +23,7 @@
 #      (needed to compile the native modules, e.g. @vscode/sqlite3).
 #
 # Output:
-#   .build/win32-x64/user-setup/NexgileCodeUserSetup-x64-<version>.exe
+#   .build/win32-x64/user-setup/NxgyleCodeUserSetup-x64-<version>.exe
 #   (or the packaged app under ../VSCode-win32-<arch> with -NoInstaller)
 
 param(
@@ -35,10 +35,10 @@ param(
 
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
 
-# Optional: prepend a portable Node install via NEXGILE_NODE_DIR env var so the
+# Optional: prepend a portable Node install via NXGYLE_NODE_DIR env var so the
 # right `node` runs the driver.
-if ($env:NEXGILE_NODE_DIR -and (Test-Path "$env:NEXGILE_NODE_DIR\node.exe")) {
-    $env:PATH = "$env:NEXGILE_NODE_DIR;$env:PATH"
+if ($env:NXGYLE_NODE_DIR -and (Test-Path "$env:NXGYLE_NODE_DIR\node.exe")) {
+    $env:PATH = "$env:NXGYLE_NODE_DIR;$env:PATH"
 }
 
 $mjsArgs = @()

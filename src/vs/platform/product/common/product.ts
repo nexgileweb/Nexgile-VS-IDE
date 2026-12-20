@@ -78,15 +78,15 @@ else {
 	if (Object.keys(product).length === 0) {
 		Object.assign(product, {
 			version: '1.0.0-dev',
-			nameShort: 'Nexgile Code Dev',
-			nameLong: 'Nexgile Code Dev',
-			applicationName: 'nexgile-code',
-			dataFolderName: '.nexgile-code',
-			urlProtocol: 'nexgile-code',
+			nameShort: 'Nxgyle Code Dev',
+			nameLong: 'Nxgyle Code Dev',
+			applicationName: 'nxgyle-code',
+			dataFolderName: '.nxgyle-code',
+			urlProtocol: 'nxgyle-code',
 			reportIssueUrl: 'https://github.com/nexgileweb/Nexgile-VS-IDE/issues/new',
-			licenseName: 'Nexgile Code License',
-			licenseUrl: 'https://nexgile.com/license',
-			serverLicenseUrl: 'https://nexgile.com/license',
+			licenseName: 'Nxgyle Code License',
+			licenseUrl: 'https://nxgyle.ai/license',
+			serverLicenseUrl: 'https://nxgyle.ai/license',
 			configurationDefaults: {
 				'chat.disableAIFeatures': true
 			}

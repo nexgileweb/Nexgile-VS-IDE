@@ -24,7 +24,7 @@ import { IHostService } from '../../../services/host/browser/host.js';
 import { PostUpdateReleaseNotesSource, ShowCurrentReleaseNotesActionId } from '../common/update.js';
 import { IParsedUpdateInfoInput, parseUpdateInfoInput } from '../common/updateInfoParser.js';
 import { isMajorMinorVersionChange } from '../common/updateUtils.js';
-import { getNexgileUpdateInfo } from '../common/nexgileReleaseNotes.js';
+import { getNxgyleUpdateInfo } from '../common/nxgyleReleaseNotes.js';
 import { ThemeIcon } from '../../../../base/common/themables.js';
 import { Codicon } from '../../../../base/common/codicons.js';
 import { URI } from '../../../../base/common/uri.js';
@@ -117,9 +117,9 @@ export class PostUpdateWidgetContribution extends Disposable implements IWorkben
 
 	private async getUpdateInfo(input?: string | null): Promise<IParsedUpdateInfoInput | undefined> {
 		if (!input) {
-			// Nexgile: the highlights of this build's own release notes (see nexgileReleaseNotes.ts),
+			// Nxgyle: the highlights of this build's own release notes (see nxgyleReleaseNotes.ts),
 			// not VS Code's from code.visualstudio.com.
-			input = getNexgileUpdateInfo(this.productService.version);
+			input = getNxgyleUpdateInfo(this.productService.version);
 		}
 
 		if (!input) {

@@ -220,11 +220,11 @@ export abstract class AbstractExtensionsScannerService extends Disposable implem
 		const [defaultSystemExtensions, devSystemExtensions] = await Promise.all(promises);
 		let allSystemExtensions = [...defaultSystemExtensions, ...devSystemExtensions];
 
-		// Nexgile: never load VS Code's built-in GitHub Copilot Chat extension in ANY mode
+		// Nxgyle: never load VS Code's built-in GitHub Copilot Chat extension in ANY mode
 		// (dev-from-source, packaged, server, or web). It activates on startup and registers the
 		// github.copilot.default chat participant + language-model providers, which re-enable
 		// VS Code's native chat / "Agents window" UI even with chat.disableAIFeatures set. All AI
-		// in this product is provided by the bundled nexgile-code extension. Packaged builds also
+		// in this product is provided by the bundled nxgyle-code extension. Packaged builds also
 		// drop it from the build (packageCopilotExtensionStream); this scanner skip makes
 		// dev-from-source match the shipped product. Only built-in (system) scans are filtered, so
 		// a user who explicitly installs Copilot is unaffected.

@@ -157,10 +157,10 @@ const electronAssetResolver = electronFeed
 export const config = {
 	version: electronVersion,
 	productAppName: product.nameLong,
-	// Nexgile: the publisher stamped into the Windows version resources and the macOS
-	// Info.plist. Nexgile Inc is the licensor named in the product EULA (LICENSE.rtf).
-	companyName: 'Nexgile Inc',
-	copyright: 'Copyright (C) 2026 Nexgile Inc. All rights reserved',
+	// Nxgyle: the publisher stamped into the Windows version resources and the macOS
+	// Info.plist. Nxgyle Inc is the licensor named in the product EULA (LICENSE.rtf).
+	companyName: 'Nxgyle Inc',
+	copyright: 'Copyright (C) 2026 Nxgyle Inc. All rights reserved',
 	darwinExecutable: product.nameShort,
 	darwinIcon: 'resources/darwin/code.icns',
 	darwinBundleIdentifier: product.darwinBundleIdentifier,

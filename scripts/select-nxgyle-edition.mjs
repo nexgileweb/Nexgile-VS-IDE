@@ -3,17 +3,17 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-// Points product.json at one of the committed nexgile-code extension VSIXes.
+// Points product.json at one of the committed nxgyle-code extension VSIXes.
 //
-// Usage: node scripts/select-nexgile-edition.mjs <standard|taa>
+// Usage: node scripts/select-nxgyle-edition.mjs <standard|taa>
 //
-//   standard -> build/extensions/nexgile-code-<version>.vsix      (all providers)
-//   taa      -> build/extensions/nexgile-code-taa-<version>.vsix  (TAA edition:
+//   standard -> build/extensions/nxgyle-code-<version>.vsix      (all providers)
+//   taa      -> build/extensions/nxgyle-code-taa-<version>.vsix  (TAA edition:
 //               no Chinese-origin providers/models)
 //
 // Both VSIXes are produced and committed by the coding-agent repo's
 // `pnpm ship:ide --both` (Nexgile-RC-CodingAgent). This script rewrites the
-// nexgile.nexgile-code builtInExtensions entry (version, vsix path, sha256)
+// nxgyle.nxgyle-code builtInExtensions entry (version, vsix path, sha256)
 // in place, preserving the file's formatting, and clears the unpacked copies
 // under .build/ so the next build re-extracts the selected VSIX. Used by the
 // build-windows/linux/macos workflows' "edition" input and runnable locally.
@@ -26,23 +26,23 @@ import process from 'node:process';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, '..');
 
-const EXTENSION_NAME = 'nexgile.nexgile-code';
+const EXTENSION_NAME = 'nxgyle.nxgyle-code';
 
 const edition = process.argv[2];
 
 function fail(message) {
-	console.error(`\n[select-nexgile-edition] ERROR: ${message}`);
+	console.error(`\n[select-nxgyle-edition] ERROR: ${message}`);
 	process.exit(1);
 }
 
 if (edition !== 'standard' && edition !== 'taa') {
-	fail(`Usage: node scripts/select-nexgile-edition.mjs <standard|taa> (got "${edition ?? ''}")`);
+	fail(`Usage: node scripts/select-nxgyle-edition.mjs <standard|taa> (got "${edition ?? ''}")`);
 }
 
 // --- Locate the requested edition's VSIX -------------------------------------
 
 const extensionsDir = path.join(repoRoot, 'build', 'extensions');
-const pattern = edition === 'taa' ? /^nexgile-code-taa-(\d+\.\d+\.\d+)\.vsix$/ : /^nexgile-code-(\d+\.\d+\.\d+)\.vsix$/;
+const pattern = edition === 'taa' ? /^nxgyle-code-taa-(\d+\.\d+\.\d+)\.vsix$/ : /^nxgyle-code-(\d+\.\d+\.\d+)\.vsix$/;
 
 const candidates = fs
 	.readdirSync(extensionsDir)
@@ -72,7 +72,7 @@ const sha256 = crypto
 const productJsonPath = path.join(repoRoot, 'product.json');
 const raw = fs.readFileSync(productJsonPath, 'utf8');
 
-const blockRe = /\{[^{}]*"name":\s*"nexgile\.nexgile-code"[\s\S]*?"vsix":\s*"[^"]*"/;
+const blockRe = /\{[^{}]*"name":\s*"nxgyle\.nxgyle-code"[\s\S]*?"vsix":\s*"[^"]*"/;
 const blockMatch = raw.match(blockRe);
 
 if (!blockMatch) {
@@ -100,10 +100,10 @@ for (const stale of [
 ]) {
 	if (fs.existsSync(stale)) {
 		fs.rmSync(stale, { recursive: true, force: true });
-		console.log(`[select-nexgile-edition] Cleared stale unpacked copy: ${stale}`);
+		console.log(`[select-nxgyle-edition] Cleared stale unpacked copy: ${stale}`);
 	}
 }
 
-console.log(`[select-nexgile-edition] product.json now bundles the ${edition.toUpperCase()} edition:`);
-console.log(`[select-nexgile-edition]   ${vsixField} (v${version})`);
-console.log(`[select-nexgile-edition]   sha256=${sha256}`);
+console.log(`[select-nxgyle-edition] product.json now bundles the ${edition.toUpperCase()} edition:`);
+console.log(`[select-nxgyle-edition]   ${vsixField} (v${version})`);
+console.log(`[select-nxgyle-edition]   sha256=${sha256}`);

@@ -7,7 +7,7 @@ import { CancellationToken, CancellationTokenSource } from '../../../../base/com
 import { Disposable } from '../../../../base/common/lifecycle.js';
 
 /**
- * Desktop notifications for the bundled Nexgile Code agent (Nexgile-CodingAgent#1260).
+ * Desktop notifications for the bundled Nxgyle Code agent (Nexgile-CodingAgent#1260).
  *
  * The agent's extension host cannot always reach the person's desktop: in a remote window (SSH,
  * WSL, a container, a tunnel) it runs on another machine, and locally it would have to ship helper
@@ -15,19 +15,19 @@ import { Disposable } from '../../../../base/common/lifecycle.js';
  * show the notification, through these two commands. They are internal (`_` prefix): the
  * extension looks for them at run time and falls back to its own helpers in an editor without them.
  */
-export const NEXGILE_SHOW_DESKTOP_NOTIFICATION_COMMAND = '_nexgile.desktopNotification.show';
-export const NEXGILE_CLEAR_DESKTOP_NOTIFICATION_COMMAND = '_nexgile.desktopNotification.clear';
+export const NXGYLE_SHOW_DESKTOP_NOTIFICATION_COMMAND = '_nxgyle.desktopNotification.show';
+export const NXGYLE_CLEAR_DESKTOP_NOTIFICATION_COMMAND = '_nxgyle.desktopNotification.clear';
 
 /** What the extension sends. Everything is checked again here: any extension can call a command. */
-export interface INexgileDesktopNotificationRequest {
-	/** Names the notification, for {@link NEXGILE_CLEAR_DESKTOP_NOTIFICATION_COMMAND}. One with the same id replaces it. */
+export interface INxgyleDesktopNotificationRequest {
+	/** Names the notification, for {@link NXGYLE_CLEAR_DESKTOP_NOTIFICATION_COMMAND}. One with the same id replaces it. */
 	readonly id: string;
 	readonly title: string;
 	readonly body?: string;
 }
 
 /** Resolves once the notification is clicked, closed or cleared. */
-export interface INexgileDesktopNotificationResult {
+export interface INxgyleDesktopNotificationResult {
 	/** False when no notification could be shown at all; the extension then uses its own helpers. */
 	readonly supported: boolean;
 	/** The person clicked it. The window has been brought to the front by then. */
@@ -35,7 +35,7 @@ export interface INexgileDesktopNotificationResult {
 }
 
 /** The part of the workbench the notifications need, so that the logic runs without a window. */
-export interface INexgileDesktopNotificationHost {
+export interface INxgyleDesktopNotificationHost {
 	/** This window has the keyboard. */
 	readonly hasFocus: boolean;
 	showToast(options: { readonly title: string; readonly body?: string; readonly silent: boolean; readonly persistent: boolean }, token: CancellationToken): Promise<{ readonly supported: boolean; readonly clicked: boolean }>;
@@ -46,7 +46,7 @@ export interface INexgileDesktopNotificationHost {
 	logError(message: string): void;
 }
 
-export const NEXGILE_DESKTOP_NOTIFICATION_LIMITS = {
+export const NXGYLE_DESKTOP_NOTIFICATION_LIMITS = {
 	/** Notifications that wait for a click at once. The oldest is cleared for one more. */
 	active: 32,
 	id: 128,
@@ -69,19 +69,19 @@ function plain(value: unknown, max: number): string | undefined {
 }
 
 /** The request as it is shown, or undefined for one that is not a request: no id, no title. */
-export function parseNexgileDesktopNotificationRequest(value: unknown): INexgileDesktopNotificationRequest | undefined {
+export function parseNxgyleDesktopNotificationRequest(value: unknown): INxgyleDesktopNotificationRequest | undefined {
 	if (!value || typeof value !== 'object') {
 		return undefined;
 	}
 	const { id, title, body } = value as Record<string, unknown>;
-	if (typeof id !== 'string' || id.length === 0 || id.length > NEXGILE_DESKTOP_NOTIFICATION_LIMITS.id) {
+	if (typeof id !== 'string' || id.length === 0 || id.length > NXGYLE_DESKTOP_NOTIFICATION_LIMITS.id) {
 		return undefined;
 	}
-	const shownTitle = plain(title, NEXGILE_DESKTOP_NOTIFICATION_LIMITS.title);
+	const shownTitle = plain(title, NXGYLE_DESKTOP_NOTIFICATION_LIMITS.title);
 	if (!shownTitle) {
 		return undefined;
 	}
-	const shownBody = plain(body, NEXGILE_DESKTOP_NOTIFICATION_LIMITS.body);
+	const shownBody = plain(body, NXGYLE_DESKTOP_NOTIFICATION_LIMITS.body);
 	return { id, title: shownTitle, ...(shownBody ? { body: shownBody } : {}) };
 }
 
@@ -89,12 +89,12 @@ export function parseNexgileDesktopNotificationRequest(value: unknown): INexgile
  * Shows the agent's notifications and keeps the ones that still wait for a click, so that each
  * can be cleared when its conversation no longer needs the person.
  */
-export class NexgileDesktopNotifications extends Disposable {
+export class NxgyleDesktopNotifications extends Disposable {
 
 	/** In the order shown: a `Map` keeps it, and the first is the oldest. */
 	private readonly active = new Map<string, CancellationTokenSource>();
 
-	constructor(private readonly host: INexgileDesktopNotificationHost) {
+	constructor(private readonly host: INxgyleDesktopNotificationHost) {
 		super();
 	}
 
@@ -102,15 +102,15 @@ export class NexgileDesktopNotifications extends Disposable {
 		return this.active.size;
 	}
 
-	async show(value: unknown): Promise<INexgileDesktopNotificationResult> {
-		const request = parseNexgileDesktopNotificationRequest(value);
+	async show(value: unknown): Promise<INxgyleDesktopNotificationResult> {
+		const request = parseNxgyleDesktopNotificationRequest(value);
 		if (!request) {
 			return { supported: false, clicked: false };
 		}
 
 		// The same id again replaces what it showed; and no more than the limit wait at once.
 		this.clear(request.id);
-		while (this.active.size >= NEXGILE_DESKTOP_NOTIFICATION_LIMITS.active) {
+		while (this.active.size >= NXGYLE_DESKTOP_NOTIFICATION_LIMITS.active) {
 			const oldest = this.active.keys().next();
 			if (oldest.done) {
 				break;

@@ -1,15 +1,15 @@
 /*---------------------------------------------------------------------------------------------
- *  Nexgile Code -- language-support built-in extension sync.
+ *  Nxgyle Code -- language-support built-in extension sync.
  *
  *  Resolves every entry in languageExtensions.json against the configured extension gallery,
  *  downloads each vsix through the exact URL and headers the build itself will use, records the
  *  sha256 of the exact bytes the build will see, and rewrites the managed block of product.json.
  *
  *  Usage:
- *    node build/nexgile/syncLanguageExtensions.ts            verify pins, fail on drift (CI mode)
- *    node build/nexgile/syncLanguageExtensions.ts --write     rewrite product.json
- *    node build/nexgile/syncLanguageExtensions.ts --write --update   re-resolve unpinned versions first
- *    node build/nexgile/syncLanguageExtensions.ts --only redhat.java,golang.go
+ *    node build/nxgyle/syncLanguageExtensions.ts            verify pins, fail on drift (CI mode)
+ *    node build/nxgyle/syncLanguageExtensions.ts --write     rewrite product.json
+ *    node build/nxgyle/syncLanguageExtensions.ts --write --update   re-resolve unpinned versions first
+ *    node build/nxgyle/syncLanguageExtensions.ts --only redhat.java,golang.go
  *--------------------------------------------------------------------------------------------*/
 
 import crypto from 'crypto';
@@ -28,10 +28,10 @@ const noticesPath = path.join(root, 'ThirdPartyNotices-Extensions.txt');
  * Publishers whose extensions are ours. Their licensing is governed by the product EULA, so they carry
  * no upstream notice obligation and are excluded from the generated attribution file.
  */
-const FIRST_PARTY_PUBLISHERS = new Set(['nexgile']);
+const FIRST_PARTY_PUBLISHERS = new Set(['nxgyle']);
 
 /** Marks a builtInExtensions entry as generated from the manifest, so a removed entry can be pruned. */
-const MANAGED_KEY = 'nexgileManagedLanguageExtension';
+const MANAGED_KEY = 'nxgyleManagedLanguageExtension';
 
 /**
  * Byte-for-byte the headers `build/lib/extensions.ts` sends. The sha256 recorded here is only
@@ -178,9 +178,9 @@ interface BuiltInExtension {
 		publisherDisplayName: string;
 	};
 	[MANAGED_KEY]?: true;
-	nexgileLanguage?: string;
-	nexgileLicense?: string;
-	nexgileServerDelivery?: string;
+	nxgyleLanguage?: string;
+	nxgyleLicense?: string;
+	nxgyleServerDelivery?: string;
 }
 
 interface OpenVsxVersion {
@@ -771,7 +771,7 @@ async function verifyLicense(entry: ManifestEntry, resolved: OpenVsxVersion, vsi
 			`${entry.name}@${resolved.version}: neither the registry nor the package itself carries a ` +
 			`LICENSE. Redistribution requires reproducing a copyright notice that does not exist here -- ` +
 			`pin a version that packages one, or add the verified upstream text at ` +
-			`build/nexgile/licenses/${entry.name}.txt.`
+			`build/nxgyle/licenses/${entry.name}.txt.`
 		);
 	}
 
@@ -932,9 +932,9 @@ function toBuiltIn(entry: ManifestEntry, resolved: OpenVsxVersion, sha256: strin
 		sha256,
 		repo: entry.repo,
 		metadata: {
-			id: deterministicUuid('nexgile.extension', entry.name),
+			id: deterministicUuid('nxgyle.extension', entry.name),
 			publisherId: {
-				publisherId: deterministicUuid('nexgile.publisher', publisher),
+				publisherId: deterministicUuid('nxgyle.publisher', publisher),
 				publisherName: publisher,
 				displayName: entry.publisherDisplayName ?? resolved.namespaceDisplayName ?? publisher,
 				flags: 'none'
@@ -942,9 +942,9 @@ function toBuiltIn(entry: ManifestEntry, resolved: OpenVsxVersion, sha256: strin
 			publisherDisplayName: entry.publisherDisplayName ?? resolved.namespaceDisplayName ?? publisher
 		},
 		[MANAGED_KEY]: true,
-		nexgileLanguage: entry.language,
-		nexgileLicense: entry.license,
-		nexgileServerDelivery: entry.serverDelivery ?? 'unknown'
+		nxgyleLanguage: entry.language,
+		nxgyleLicense: entry.license,
+		nxgyleServerDelivery: entry.serverDelivery ?? 'unknown'
 	};
 }
 
@@ -955,7 +955,7 @@ function toBuiltIn(entry: ManifestEntry, resolved: OpenVsxVersion, sha256: strin
  * one that `1.0.11` carries -- even though the upstream grant plainly exists. Hard-failing forever on
  * that would be wrong, but silently proceeding would leave the notice obligation undischarged. So the
  * escape hatch is a file someone had to deliberately add and review, at
- * `build/nexgile/licenses/<publisher>.<name>.txt`, rather than a flag that waves the check away.
+ * `build/nxgyle/licenses/<publisher>.<name>.txt`, rather than a flag that waves the check away.
  */
 async function licenseTextFor(extension: BuiltInExtension): Promise<{ text: string; source: string }> {
 	const { publisher, extension: name } = splitId(extension.name);
@@ -984,7 +984,7 @@ async function licenseTextFor(extension: BuiltInExtension): Promise<{ text: stri
 	fail(
 		`${extension.name}@${extension.version}: shipped as a built-in but carries no LICENSE, so its ` +
 		`notice obligation cannot be discharged. Either pin a version that packages one, or add the ` +
-		`upstream license text at build/nexgile/licenses/${extension.name}.txt after verifying it.`
+		`upstream license text at build/nxgyle/licenses/${extension.name}.txt after verifying it.`
 	);
 }
 
@@ -1027,7 +1027,7 @@ async function collectNotices(extensions: BuiltInExtension[], firstPartyPublishe
 	}
 
 	if (vendoredUse.length > 0) {
-		info(`license text taken from build/nexgile/licenses for: ${vendoredUse.join(', ')}`);
+		info(`license text taken from build/nxgyle/licenses for: ${vendoredUse.join(', ')}`);
 	}
 
 	const header = [
@@ -1037,7 +1037,7 @@ async function collectNotices(extensions: BuiltInExtension[], firstPartyPublishe
 		'reproduced here in full together with its copyright notice. Where a license requires that source',
 		'be made available, the upstream repository URL accompanying the entry is that offer.',
 		'',
-		'This file is generated by build/nexgile/syncLanguageExtensions.ts -- do not edit it by hand.',
+		'This file is generated by build/nxgyle/syncLanguageExtensions.ts -- do not edit it by hand.',
 		''
 	].join('\n');
 

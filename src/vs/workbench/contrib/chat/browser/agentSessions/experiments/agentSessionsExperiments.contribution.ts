@@ -259,7 +259,7 @@ registerAction2(ToggleUnifiedAgentsBarAction);
 registerSingleton(IAgentSessionProjectionService, AgentSessionProjectionService, InstantiationType.Delayed);
 registerSingleton(IAgentTitleBarStatusService, AgentTitleBarStatusService, InstantiationType.Delayed);
 
-// Nexgile: the title-bar agent-status control (the command-center "Agents" sparkle pill) belongs to
+// Nxgyle: the title-bar agent-status control (the command-center "Agents" sparkle pill) belongs to
 // VS Code's native chat agent, which this product does not ship. Gate its rendering on product.defaultChatAgent.
 if (product.defaultChatAgent) {
 	registerWorkbenchContribution2(AgentTitleBarStatusRendering.ID, AgentTitleBarStatusRendering, WorkbenchPhase.AfterRestored);

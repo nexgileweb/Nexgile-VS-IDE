@@ -1,4 +1,4 @@
-// Generate Nexgile Code icon assets
+// Generate Nxgyle Code icon assets
 // Creates SVG programmatically, converts to ICO and PNG
 
 const fs = require('fs');
@@ -9,7 +9,7 @@ const ACCENT_COLOR = '#3b82f6';
 const ACCENT_LIGHT = '#60a5fa';
 
 /**
- * Generate an SVG icon with the Nexgile "N" monogram
+ * Generate an SVG icon with the Nxgyle "N" monogram
  * @param {number} size - icon size in pixels
  * @param {boolean} withBg - include background
  */
@@ -277,7 +277,7 @@ function crc32(buf) {
 // Main
 const resourcesDir = path.join(__dirname, '..', 'resources', 'win32');
 
-console.log('Generating Nexgile Code icons...');
+console.log('Generating Nxgyle Code icons...');
 
 // Generate ICO files (multi-resolution)
 const icoSizes = [16, 24, 32, 48, 64, 128, 256];
@@ -300,7 +300,7 @@ console.log('  -> code_150x150.png');
 
 // Generate SVG source for reference
 const svg256 = generateSvg(256);
-fs.writeFileSync(path.join(resourcesDir, 'nexgile-icon.svg'), svg256);
-console.log('  -> nexgile-icon.svg (source reference)');
+fs.writeFileSync(path.join(resourcesDir, 'nxgyle-icon.svg'), svg256);
+console.log('  -> nxgyle-icon.svg (source reference)');
 
 console.log('Done! All icons generated.');

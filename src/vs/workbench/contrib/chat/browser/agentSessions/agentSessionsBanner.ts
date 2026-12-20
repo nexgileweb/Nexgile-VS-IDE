@@ -58,7 +58,7 @@ export interface IAgentsBannerResult {
  * unavailable, because new profiles keep the chat extension disabled until chat setup completes.
  */
 export function isAgentsWindowAvailable(chatEntitlementService: IChatEntitlementService, configurationService: IConfigurationService): boolean {
-	// Nexgile: never show the "Agents window" banner in this product (no native chat agent).
+	// Nxgyle: never show the "Agents window" banner in this product (no native chat agent).
 	if (!product.defaultChatAgent) {
 		return false;
 	}

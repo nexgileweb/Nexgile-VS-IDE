@@ -3,10 +3,10 @@ Version:  @@VERSION@@
 Release:  @@RELEASE@@.el8
 Summary:  Code editing. Redefined.
 Group:    Development/Tools
-Vendor:   Nexgile
-Packager: Nexgile <support@nexgile.com>
+Vendor:   Nxgyle
+Packager: Nxgyle <support@nxgyle.ai>
 License:  @@LICENSE@@
-URL:      https://nexgile.com/
+URL:      https://nxgyle.ai/
 Icon:     @@NAME@@.xpm
 Requires: @@DEPENDENCIES@@
 Recommends: @@RECOMMENDS@@
@@ -18,7 +18,7 @@ AutoReq:  0
 %global __brp_strip_comment_note %{nil}
 
 %description
-Nexgile Code is a powerful code editor that combines simplicity with what developers need for the core edit-build-debug cycle. See https://docs.nexgile.com for documentation.
+Nxgyle Code is a powerful code editor that combines simplicity with what developers need for the core edit-build-debug cycle. See https://docs.nxgyle.ai for documentation.
 
 # Don't generate build_id links to prevent conflicts when installing multiple
 # versions alongside each other

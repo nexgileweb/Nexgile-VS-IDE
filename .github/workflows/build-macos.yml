@@ -90,7 +90,7 @@ jobs:
         uses: ./.github/actions/save-pnpm-store
 
       - name: Select coding-agent edition
-        run: node scripts/select-nexgile-edition.mjs ${{ matrix.edition }}
+        run: node scripts/select-nxgyle-edition.mjs ${{ matrix.edition }}
 
       - name: Download built-in extensions
         run: node build/lib/builtInExtensions.ts
@@ -117,13 +117,13 @@ jobs:
           APP_NAME="$(ls | head -n 1)"
           # -y keeps the framework symlinks as symlinks; unpacking them as real
           # directories would break the signature that was just applied.
-          zip -Xry "$GITHUB_WORKSPACE/.build/NexgileCode-darwin-arm64$EDITION_SUFFIX.zip" "$APP_NAME"
+          zip -Xry "$GITHUB_WORKSPACE/.build/NxgyleCode-darwin-arm64$EDITION_SUFFIX.zip" "$APP_NAME"
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: NexgileCode-darwin-arm64${{ env.EDITION_SUFFIX }}
-          path: .build/NexgileCode-darwin-arm64${{ env.EDITION_SUFFIX }}.zip
+          name: NxgyleCode-darwin-arm64${{ env.EDITION_SUFFIX }}
+          path: .build/NxgyleCode-darwin-arm64${{ env.EDITION_SUFFIX }}.zip
           retention-days: 30
 
       - name: Install dmgbuild
@@ -140,7 +140,7 @@ jobs:
           for i in 1 2 3; do
             node build/darwin/create-dmg.ts "$(dirname "$GITHUB_WORKSPACE")" "$GITHUB_WORKSPACE/.build/darwin" && break
             if [ $i -eq 3 ]; then echo "create-dmg failed 3 times" >&2; exit 1; fi
-            for v in "/Volumes/Nexgile Code"*; do
+            for v in "/Volumes/Nxgyle Code"*; do
               if [ -d "$v" ]; then hdiutil detach "$v" -force || true; fi
             done
             echo "Retry $i..."
@@ -153,8 +153,8 @@ jobs:
       - name: Upload installer
         uses: actions/upload-artifact@v4
         with:
-          name: NexgileCodeSetup-darwin-arm64${{ env.EDITION_SUFFIX }}
-          path: .build/darwin/NexgileCodeSetup-darwin-arm64.dmg
+          name: NxgyleCodeSetup-darwin-arm64${{ env.EDITION_SUFFIX }}
+          path: .build/darwin/NxgyleCodeSetup-darwin-arm64.dmg
           if-no-files-found: error
           retention-days: 30
 
@@ -223,7 +223,7 @@ jobs:
         uses: ./.github/actions/save-pnpm-store
 
       - name: Select coding-agent edition
-        run: node scripts/select-nexgile-edition.mjs ${{ matrix.edition }}
+        run: node scripts/select-nxgyle-edition.mjs ${{ matrix.edition }}
 
       - name: Download built-in extensions
         run: node build/lib/builtInExtensions.ts
@@ -250,13 +250,13 @@ jobs:
           APP_NAME="$(ls | head -n 1)"
           # -y keeps the framework symlinks as symlinks; unpacking them as real
           # directories would break the signature that was just applied.
-          zip -Xry "$GITHUB_WORKSPACE/.build/NexgileCode-darwin-x64$EDITION_SUFFIX.zip" "$APP_NAME"
+          zip -Xry "$GITHUB_WORKSPACE/.build/NxgyleCode-darwin-x64$EDITION_SUFFIX.zip" "$APP_NAME"
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: NexgileCode-darwin-x64${{ env.EDITION_SUFFIX }}
-          path: .build/NexgileCode-darwin-x64${{ env.EDITION_SUFFIX }}.zip
+          name: NxgyleCode-darwin-x64${{ env.EDITION_SUFFIX }}
+          path: .build/NxgyleCode-darwin-x64${{ env.EDITION_SUFFIX }}.zip
           retention-days: 30
 
       - name: Install dmgbuild
@@ -273,7 +273,7 @@ jobs:
           for i in 1 2 3; do
             node build/darwin/create-dmg.ts "$(dirname "$GITHUB_WORKSPACE")" "$GITHUB_WORKSPACE/.build/darwin" && break
             if [ $i -eq 3 ]; then echo "create-dmg failed 3 times" >&2; exit 1; fi
-            for v in "/Volumes/Nexgile Code"*; do
+            for v in "/Volumes/Nxgyle Code"*; do
               if [ -d "$v" ]; then hdiutil detach "$v" -force || true; fi
             done
             echo "Retry $i..."
@@ -286,7 +286,7 @@ jobs:
       - name: Upload installer
         uses: actions/upload-artifact@v4
         with:
-          name: NexgileCodeSetup-darwin-x64${{ env.EDITION_SUFFIX }}
-          path: .build/darwin/NexgileCodeSetup-darwin-x64.dmg
+          name: NxgyleCodeSetup-darwin-x64${{ env.EDITION_SUFFIX }}
+          path: .build/darwin/NxgyleCodeSetup-darwin-x64.dmg
           if-no-files-found: error
           retention-days: 30

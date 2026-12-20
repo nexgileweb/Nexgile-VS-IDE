@@ -1,6 +1,6 @@
 # Language-support built-in extensions
 
-Nexgile Code ships language servers as **built-in extensions** so that code intelligence works on a
+Nxgyle Code ships language servers as **built-in extensions** so that code intelligence works on a
 fresh install, offline, with no marketplace round trip and no per-user setup.
 
 `languageExtensions.json` is the source of truth. The matching entries in `product.json` are generated.
@@ -8,8 +8,8 @@ fresh install, offline, with no marketplace round trip and no per-user setup.
 ```sh
 pnpm run check-language-extensions   # CI: verify the pins still resolve and hash identically
 pnpm run sync-language-extensions    # rewrite the generated block in product.json
-node build/nexgile/syncLanguageExtensions.ts --write --update   # also re-resolve unpinned versions
-node build/nexgile/syncLanguageExtensions.ts --only redhat.java # work on one extension
+node build/nxgyle/syncLanguageExtensions.ts --write --update   # also re-resolve unpinned versions
+node build/nxgyle/syncLanguageExtensions.ts --only redhat.java # work on one extension
 ```
 
 ## Why a script instead of hand-written entries

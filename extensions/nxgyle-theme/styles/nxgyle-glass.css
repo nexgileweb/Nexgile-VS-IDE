@@ -22,7 +22,7 @@
 
 	A blur on a part showed nothing anyway: nothing is painted behind a part.
 
-	nexgileGlass.test.ts lists every place that still has one of them.
+	nxgyleGlass.test.ts lists every place that still has one of them.
 	========================================================================== */
 
 /* ==========================================================================
@@ -30,14 +30,14 @@
 	========================================================================== */
 
 @font-face {
-	font-family: 'Nexgile Sans';
+	font-family: 'Nxgyle Sans';
 	src: url('../fonts/Inter-Variable.woff2') format('woff2');
 	font-weight: 100 900;
 	font-display: swap;
 }
 
 @font-face {
-	font-family: 'Nexgile Sans';
+	font-family: 'Nxgyle Sans';
 	src: url('../fonts/Inter-Variable-Italic.woff2') format('woff2');
 	font-weight: 100 900;
 	font-style: italic;
@@ -47,7 +47,7 @@
 .monaco-workbench.windows,
 .monaco-workbench.linux,
 .monaco-workbench.mac {
-	font-family: 'Nexgile Sans', 'Inter', system-ui, -apple-system, sans-serif !important;
+	font-family: 'Nxgyle Sans', 'Inter', system-ui, -apple-system, sans-serif !important;
 	letter-spacing: 0.01em !important;
 	-webkit-font-smoothing: antialiased !important;
 }

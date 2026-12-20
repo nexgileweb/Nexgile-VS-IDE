@@ -1,4 +1,4 @@
-// Nexgile VS IDE - cross-platform build pipeline (Windows / macOS / Linux)
+// Nxgyle VS IDE - cross-platform build pipeline (Windows / macOS / Linux)
 // ------------------------------------------------------------------------
 // Builds the IDE for the *current host OS* and produces that OS's installer:
 //   Windows -> Inno Setup user/system setup    (vscode-win32-<arch>-{user,system}-setup)
@@ -72,7 +72,7 @@ const gulp = (taskName, env) => run(taskName, 'pnpm', ['run', 'gulp', taskName],
 
 // ---- native modules required per OS ----
 // [package, binary, hardFail] - a missing required (.node) breaks state.vscdb storage
-// at runtime, so secrets/keys silently stop persisting (see Nexgile bug 2026-06).
+// at runtime, so secrets/keys silently stop persisting (see Nxgyle bug 2026-06).
 function nativeModules(plat) {
 	const common = [
 		['@vscode/sqlite3', 'vscode-sqlite3.node', true],
@@ -167,7 +167,7 @@ if (noInstaller) {
 
 	const dmgOut = join(root, '.build', 'darwin');
 	run('create-dmg (unsigned)', 'node', ['build/darwin/create-dmg.ts', dirname(root), dmgOut], { VSCODE_ARCH: arch, VSCODE_QUALITY: 'stable' });
-	Log(`DMG (unsigned): ${join(dmgOut, `NexgileCodeSetup-darwin-${arch}.dmg`)}`);
+	Log(`DMG (unsigned): ${join(dmgOut, `NxgyleCodeSetup-darwin-${arch}.dmg`)}`);
 }
 
 Log(`=== DONE ${new Date().toISOString()} ===`);

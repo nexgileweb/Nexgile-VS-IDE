@@ -1,52 +1,52 @@
 {
-	"nameShort": "Nexgile Code",
-	"nameLong": "Nexgile Code",
-	"applicationName": "nexgile-code",
-	"dataFolderName": ".nexgile-code",
-	"sharedDataFolderName": ".nexgile-code-shared",
-	"win32MutexName": "nexgilecode",
-	"licenseName": "Nexgile Code License",
-	"licenseUrl": "https://nexgile.com/license",
-	"serverLicenseUrl": "https://nexgile.com/license",
+	"nameShort": "Nxgyle Code",
+	"nameLong": "Nxgyle Code",
+	"applicationName": "nxgyle-code",
+	"dataFolderName": ".nxgyle-code",
+	"sharedDataFolderName": ".nxgyle-code-shared",
+	"win32MutexName": "nxgylecode",
+	"licenseName": "Nxgyle Code License",
+	"licenseUrl": "https://nxgyle.ai/license",
+	"serverLicenseUrl": "https://nxgyle.ai/license",
 	"serverGreeting": [],
 	"serverLicense": [],
 	"serverLicensePrompt": "",
-	"serverApplicationName": "nexgile-code-server",
-	"serverDataFolderName": ".nexgile-code-server",
-	"tunnelApplicationName": "nexgile-code-tunnel",
-	"win32DirName": "Nexgile Code",
-	"win32NameVersion": "Nexgile Code",
-	"win32RegValueName": "NexgileCode",
+	"serverApplicationName": "nxgyle-code-server",
+	"serverDataFolderName": ".nxgyle-code-server",
+	"tunnelApplicationName": "nxgyle-code-tunnel",
+	"win32DirName": "Nxgyle Code",
+	"win32NameVersion": "Nxgyle Code",
+	"win32RegValueName": "NxgyleCode",
 	"win32x64AppId": "{{B9AF56AD-6707-434D-B97C-86CBC41D8D7E}",
 	"win32arm64AppId": "{{8ADA8FA5-1936-45B6-A528-B5EF7520CA96}",
 	"win32x64UserAppId": "{{543855E4-A9F3-4851-9B50-7E27C0C7E4C9}",
 	"win32arm64UserAppId": "{{34317BEA-A3D1-4A6E-9FB4-59FDB9F05F99}",
-	"win32AppUserModelId": "Nexgile.NexgileCode",
-	"win32ShellNameShort": "Nexgile C&ode",
-	"win32TunnelServiceMutex": "nexgilecode-tunnelservice",
-	"win32TunnelMutex": "nexgilecode-tunnel",
+	"win32AppUserModelId": "Nxgyle.NxgyleCode",
+	"win32ShellNameShort": "Nxgyle C&ode",
+	"win32TunnelServiceMutex": "nxgylecode-tunnelservice",
+	"win32TunnelMutex": "nxgylecode-tunnel",
 	"win32ContextMenu": {
 		"x64": { "clsid": "{4834DAE8-9A41-4B8D-82F3-4C82898A9CAC}" },
 		"arm64": { "clsid": "{AC111BC6-3F0E-44A2-9D68-13FB82E134BB}" }
 	},
-	"darwinBundleIdentifier": "com.nexgile.code",
+	"darwinBundleIdentifier": "ai.nxgyle.code",
 	"darwinProfileUUID": "47827DD9-4734-49A0-AF80-7E19B11495CC",
 	"darwinProfilePayloadUUID": "CF808BE7-53F3-46C6-A7E2-7EDB98A5E959",
-	"linuxDesktopName": "com.nexgile.code",
-	"linuxIconName": "nexgile-code",
+	"linuxDesktopName": "ai.nxgyle.code",
+	"linuxIconName": "nxgyle-code",
 	"licenseFileName": "LICENSE.rtf",
 	"reportIssueUrl": "https://github.com/nexgileweb/Nexgile-VS-IDE/issues",
-	"documentationUrl": "https://docs.nexgile.com",
-	"releaseNotesUrl": "https://nexgile.com/release-notes",
-	"privacyStatementUrl": "https://nexgile.com/privacy",
+	"documentationUrl": "https://docs.nxgyle.ai",
+	"releaseNotesUrl": "https://nxgyle.ai/release-notes",
+	"privacyStatementUrl": "https://nxgyle.ai/privacy",
 	"nodejsArtifactFeed": "",
 	"electronArtifactFeed": "",
-	"urlProtocol": "nexgile-code",
+	"urlProtocol": "nxgyle-code",
 	"agentsTelemetryAppName": "agents",
 	"quality": "stable",
 	"enableTelemetry": false,
 	"updateUrl": "",
-	"downloadUrl": "https://nexgile.com/download",
+	"downloadUrl": "https://nxgyle.ai/download",
 	"extensionsGallery": {
 		"serviceUrl": "https://open-vsx.org/vscode/gallery",
 		"itemUrl": "https://open-vsx.org/vscode/item",
@@ -110,20 +110,20 @@
 			}
 		},
 		{
-			"name": "nexgile.nexgile-code",
-			"version": "3.6.183",
-			"sha256": "2e608d6012797dc85bad2b9e7c7c4ff748d4e731765d3710989eb9d80f3df7f1",
+			"name": "nxgyle.nxgyle-code",
+			"version": "3.6.184",
+			"sha256": "0cd174f55c02d31227654fa12718b99d699115d404e2e5e4b2b2fb953cdef13e",
 			"repo": "https://github.com/nexgileweb/Nexgile-RC-CodingAgent",
-			"vsix": "build/extensions/nexgile-code-3.6.183.vsix",
+			"vsix": "build/extensions/nxgyle-code-3.6.184.vsix",
 			"metadata": {
-				"id": "nexgile-code-builtin-001",
+				"id": "nxgyle-code-builtin-001",
 				"publisherId": {
-					"publisherId": "nexgile-publisher-001",
-					"publisherName": "nexgile",
-					"displayName": "Nexgile",
+					"publisherId": "nxgyle-publisher-001",
+					"publisherName": "nxgyle",
+					"displayName": "Nxgyle",
 					"flags": "verified"
 				},
-				"publisherDisplayName": "Nexgile"
+				"publisherDisplayName": "Nxgyle"
 			}
 		},
 		{
@@ -141,10 +141,10 @@
 				},
 				"publisherDisplayName": "cosven"
 			},
-			"nexgileManagedLanguageExtension": true,
-			"nexgileLanguage": "Groovy",
-			"nexgileLicense": "Apache-2.0",
-			"nexgileServerDelivery": "bundled"
+			"nxgyleManagedLanguageExtension": true,
+			"nxgyleLanguage": "Groovy",
+			"nxgyleLicense": "Apache-2.0",
+			"nxgyleServerDelivery": "bundled"
 		},
 		{
 			"name": "crystal-lang-tools.crystal-lang",
@@ -161,10 +161,10 @@
 				},
 				"publisherDisplayName": "Crystal Lang Tools"
 			},
-			"nexgileManagedLanguageExtension": true,
-			"nexgileLanguage": "Crystal",
-			"nexgileLicense": "MIT",
-			"nexgileServerDelivery": "external"
+			"nxgyleManagedLanguageExtension": true,
+			"nxgyleLanguage": "Crystal",
+			"nxgyleLicense": "MIT",
+			"nxgyleServerDelivery": "external"
 		},
 		{
 			"name": "denoland.vscode-deno",
@@ -181,10 +181,10 @@
 				},
 				"publisherDisplayName": "Deno Land"
 			},
-			"nexgileManagedLanguageExtension": true,
-			"nexgileLanguage": "Deno",
-			"nexgileLicense": "MIT",
-			"nexgileServerDelivery": "external"
+			"nxgyleManagedLanguageExtension": true,
+			"nxgyleLanguage": "Deno",
+			"nxgyleLicense": "MIT",
+			"nxgyleServerDelivery": "external"
 		},
 		{
 			"name": "detachhead.basedpyright",
@@ -201,10 +201,10 @@
 				},
 				"publisherDisplayName": "detachhead"
 			},
-			"nexgileManagedLanguageExtension": true,
-			"nexgileLanguage": "Python",
-			"nexgileLicense": "MIT",
-			"nexgileServerDelivery": "bundled"
+			"nxgyleManagedLanguageExtension": true,
+			"nxgyleLanguage": "Python",
+			"nxgyleLicense": "MIT",
+			"nxgyleServerDelivery": "bundled"
 		},
 		{
 			"name": "erlang-ls.erlang-ls",
@@ -221,10 +221,10 @@
 				},
 				"publisherDisplayName": "Erlang LS"
 			},
-			"nexgileManagedLanguageExtension": true,
-			"nexgileLanguage": "Erlang",
-			"nexgileLicense": "Apache-2.0",
-			"nexgileServerDelivery": "bundled"
+			"nxgyleManagedLanguageExtension": true,
+			"nxgyleLanguage": "Erlang",
+			"nxgyleLicense": "Apache-2.0",
+			"nxgyleServerDelivery": "bundled"
 		},
 		{
 			"name": "gleam.gleam",
@@ -241,10 +241,10 @@
 				},
 				"publisherDisplayName": "Gleam"
 			},
-			"nexgileManagedLanguageExtension": true,
-			"nexgileLanguage": "Gleam",
-			"nexgileLicense": "Apache-2.0",
-			"nexgileServerDelivery": "external"
+			"nxgyleManagedLanguageExtension": true,
+			"nxgyleLanguage": "Gleam",
+			"nxgyleLicense": "Apache-2.0",
+			"nxgyleServerDelivery": "external"
 		},
 		{
 			"name": "GraphQL.vscode-graphql",
@@ -261,10 +261,10 @@
 				},
 				"publisherDisplayName": "GraphQL Foundation"
 			},
-			"nexgileManagedLanguageExtension": true,
-			"nexgileLanguage": "GraphQL",
-			"nexgileLicense": "MIT",
-			"nexgileServerDelivery": "bundled"
+			"nxgyleManagedLanguageExtension": true,
+			"nxgyleLanguage": "GraphQL",
+			"nxgyleLicense": "MIT",
+			"nxgyleServerDelivery": "bundled"
 		},
 		{
 			"name": "GraphQL.vscode-graphql-syntax",
@@ -281,10 +281,10 @@
 				},
 				"publisherDisplayName": "GraphQL Foundation"
 			},
-			"nexgileManagedLanguageExtension": true,
-			"nexgileLanguage": "GraphQL (grammar)",
-			"nexgileLicense": "MIT",
-			"nexgileServerDelivery": "bundled"
+			"nxgyleManagedLanguageExtension": true,
+			"nxgyleLanguage": "GraphQL (grammar)",
+			"nxgyleLicense": "MIT",
+			"nxgyleServerDelivery": "bundled"
 		},
 		{
 			"name": "Ionide.Ionide-fsharp",
@@ -301,10 +301,10 @@
 				},
 				"publisherDisplayName": "Ionide"
 			},
-			"nexgileManagedLanguageExtension": true,
-			"nexgileLanguage": "F#",
-			"nexgileLicense": "MIT",
-			"nexgileServerDelivery": "bundled"
+			"nxgyleManagedLanguageExtension": true,
+			"nxgyleLanguage": "F#",
+			"nxgyleLicense": "MIT",
+			"nxgyleServerDelivery": "bundled"
 		},
 		{
 			"name": "jnoortheen.nix-ide",
@@ -321,10 +321,10 @@
 				},
 				"publisherDisplayName": "jnoortheen"
 			},
-			"nexgileManagedLanguageExtension": true,
-			"nexgileLanguage": "Nix",
-			"nexgileLicense": "MIT",
-			"nexgileServerDelivery": "external"
+			"nxgyleManagedLanguageExtension": true,
+			"nxgyleLanguage": "Nix",
+			"nxgyleLicense": "MIT",
+			"nxgyleServerDelivery": "external"
 		},
 		{
 			"name": "julialang.language-julia",
@@ -341,10 +341,10 @@
 				},
 				"publisherDisplayName": "Julia"
 			},
-			"nexgileManagedLanguageExtension": true,
-			"nexgileLanguage": "Julia",
-			"nexgileLicense": "MIT",
-			"nexgileServerDelivery": "bundled"
+			"nxgyleManagedLanguageExtension": true,
+			"nxgyleLanguage": "Julia",
+			"nxgyleLicense": "MIT",
+			"nxgyleServerDelivery": "bundled"
 		},
 		{
 			"name": "mads-hartmann.bash-ide-vscode",
@@ -361,10 +361,10 @@
 				},
 				"publisherDisplayName": "Mads Hartmann"
 			},
-			"nexgileManagedLanguageExtension": true,
-			"nexgileLanguage": "Bash",
-			"nexgileLicense": "MIT",
-			"nexgileServerDelivery": "bundled"
+			"nxgyleManagedLanguageExtension": true,
+			"nxgyleLanguage": "Bash",
+			"nxgyleLicense": "MIT",
+			"nxgyleServerDelivery": "bundled"
 		},
 		{
 			"name": "ms-vscode.powershell",
@@ -381,10 +381,10 @@
 				},
 				"publisherDisplayName": "Microsoft"
 			},
-			"nexgileManagedLanguageExtension": true,
-			"nexgileLanguage": "PowerShell",
-			"nexgileLicense": "MIT",
-			"nexgileServerDelivery": "bundled"
+			"nxgyleManagedLanguageExtension": true,
+			"nxgyleLanguage": "PowerShell",
+			"nxgyleLicense": "MIT",
+			"nxgyleServerDelivery": "bundled"
 		},
 		{
 			"name": "mshr-h.veriloghdl",
@@ -401,10 +401,10 @@
 				},
 				"publisherDisplayName": "mshr-h"
 			},
-			"nexgileManagedLanguageExtension": true,
-			"nexgileLanguage": "Verilog/SystemVerilog",
-			"nexgileLicense": "MIT",
-			"nexgileServerDelivery": "external"
+			"nxgyleManagedLanguageExtension": true,
+			"nxgyleLanguage": "Verilog/SystemVerilog",
+			"nxgyleLicense": "MIT",
+			"nxgyleServerDelivery": "external"
 		},
 		{
 			"name": "NomicFoundation.hardhat-solidity",
@@ -421,10 +421,10 @@
 				},
 				"publisherDisplayName": "Nomic Foundation"
 			},
-			"nexgileManagedLanguageExtension": true,
-			"nexgileLanguage": "Solidity",
-			"nexgileLicense": "MIT",
-			"nexgileServerDelivery": "bundled"
+			"nxgyleManagedLanguageExtension": true,
+			"nxgyleLanguage": "Solidity",
+			"nxgyleLicense": "MIT",
+			"nxgyleServerDelivery": "bundled"
 		},
 		{
 			"name": "redhat.java",
@@ -441,10 +441,10 @@
 				},
 				"publisherDisplayName": "Red Hat"
 			},
-			"nexgileManagedLanguageExtension": true,
-			"nexgileLanguage": "Java",
-			"nexgileLicense": "EPL-2.0",
-			"nexgileServerDelivery": "bundled"
+			"nxgyleManagedLanguageExtension": true,
+			"nxgyleLanguage": "Java",
+			"nxgyleLicense": "EPL-2.0",
+			"nxgyleServerDelivery": "bundled"
 		},
 		{
 			"name": "redhat.vscode-yaml",
@@ -461,10 +461,10 @@
 				},
 				"publisherDisplayName": "Red Hat"
 			},
-			"nexgileManagedLanguageExtension": true,
-			"nexgileLanguage": "YAML",
-			"nexgileLicense": "MIT",
-			"nexgileServerDelivery": "bundled"
+			"nxgyleManagedLanguageExtension": true,
+			"nxgyleLanguage": "YAML",
+			"nxgyleLicense": "MIT",
+			"nxgyleServerDelivery": "bundled"
 		},
 		{
 			"name": "svelte.svelte-vscode",
@@ -481,10 +481,10 @@
 				},
 				"publisherDisplayName": "Svelte"
 			},
-			"nexgileManagedLanguageExtension": true,
-			"nexgileLanguage": "Svelte",
-			"nexgileLicense": "MIT",
-			"nexgileServerDelivery": "bundled"
+			"nxgyleManagedLanguageExtension": true,
+			"nxgyleLanguage": "Svelte",
+			"nxgyleLicense": "MIT",
+			"nxgyleServerDelivery": "bundled"
 		}
 	],
 	"builtInExtensionsEnabledWithAutoUpdates": [
@@ -508,7 +508,7 @@
 		"svelte.svelte-vscode"
 	],
 	"extensionEnabledApiProposals": {
-		"nexgile.nexgile-theme": ["css"]
+		"nxgyle.nxgyle-theme": ["css"]
 	},
 	"configurationDefaults": {
 		"chat.disableAIFeatures": true,
@@ -517,9 +517,9 @@
 		"workbench.disableAICustomizations": true,
 		"chat.agentsControl.enabled": "hidden",
 		"workbench.browser.enableChatTools": false,
-		"workbench.colorTheme": "Nexgile Teal Dark",
-		"workbench.preferredDarkColorTheme": "Nexgile Teal Dark",
-		"workbench.preferredLightColorTheme": "Nexgile Light Enterprise",
+		"workbench.colorTheme": "Nxgyle Teal Dark",
+		"workbench.preferredDarkColorTheme": "Nxgyle Teal Dark",
+		"workbench.preferredLightColorTheme": "Nxgyle Light Enterprise",
 		"editor.smoothScrolling": true,
 		"editor.cursorSmoothCaretAnimation": "on",
 		"editor.cursorBlinking": "smooth",
@@ -536,7 +536,7 @@
 		"workbench.secondarySideBar.defaultVisibility": "visible"
 	},
 	"auxiliaryBarExtensionContainers": [
-		"workbench.view.extension.nexgile-code-ActivityBar"
+		"workbench.view.extension.nxgyle-code-ActivityBar"
 	],
 	"onboardingKeymaps": [
 		{

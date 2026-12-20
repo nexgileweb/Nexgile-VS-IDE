@@ -40,9 +40,9 @@ import product from '../../../../platform/product/common/product.js';
 
 const chatViewIcon = registerIcon('chat-view-icon', Codicon.chatSparkle, localize('chatViewIcon', 'View icon of the chat view.'));
 
-// Nexgile: only register VS Code's native chat view + its AuxiliaryBar container when the
+// Nxgyle: only register VS Code's native chat view + its AuxiliaryBar container when the
 // product ships a default chat agent. This product has none (AI is provided by the bundled
-// nexgile-code extension), so the native "Build with Agent" chat panel is never registered.
+// nxgyle-code extension), so the native "Build with Agent" chat panel is never registered.
 // This is a deterministic module-load gate; it does not rely on the chatSetupHidden context key.
 if (product.defaultChatAgent) {
 	const chatViewContainer: ViewContainer = Registry.as<IViewContainersRegistry>(ViewExtensions.ViewContainersRegistry).registerViewContainer({

@@ -21,7 +21,7 @@ import { IStorageService } from '../../../../../platform/storage/common/storage.
 import { ITelemetryService } from '../../../../../platform/telemetry/common/telemetry.js';
 import { IHostService } from '../../../../services/host/browser/host.js';
 import { PostUpdateWidgetContribution } from '../../browser/postUpdateWidget.js';
-import { getNexgileUpdateInfo } from '../../common/nexgileReleaseNotes.js';
+import { getNxgyleUpdateInfo } from '../../common/nxgyleReleaseNotes.js';
 
 /** Records the feature titles of every tooltip shown, and disposes its content right away. */
 class TestHoverService extends mock<IHoverService>() {
@@ -78,14 +78,14 @@ suite('PostUpdateWidgetContribution (Electron)', () => {
 		return hoverService;
 	}
 
-	const nexgileHighlights = (JSON.parse(getNexgileUpdateInfo('1.141.0')!) as { features: { title: string }[] }).features.map(feature => feature.title);
+	const nxgyleHighlights = (JSON.parse(getNxgyleUpdateInfo('1.141.0')!) as { features: { title: string }[] }).features.map(feature => feature.title);
 
-	test('shows the highlights of Nexgile Code\'s own release notes after a version change when unmetered', async () => {
+	test('shows the highlights of Nxgyle Code\'s own release notes after a version change when unmetered', async () => {
 		const hoverService = createContribution(false);
 
 		await timeout(0);
 
-		assert.deepStrictEqual(hoverService.shown, [nexgileHighlights]);
+		assert.deepStrictEqual(hoverService.shown, [nxgyleHighlights]);
 	});
 
 	test('skips the automatic tooltip while metered but preserves the explicit command', async () => {
@@ -97,10 +97,10 @@ suite('PostUpdateWidgetContribution (Electron)', () => {
 		const command = CommandsRegistry.getCommand('_update.showUpdateInfo');
 		assert.ok(command);
 		await command.handler(undefined as never);
-		assert.deepStrictEqual(hoverService.shown, [nexgileHighlights]);
+		assert.deepStrictEqual(hoverService.shown, [nxgyleHighlights]);
 	});
 
-	test('shows nothing for a version without Nexgile Code release notes', async () => {
+	test('shows nothing for a version without Nxgyle Code release notes', async () => {
 		const hoverService = createContribution(false, '1.135.0');
 
 		await timeout(0);

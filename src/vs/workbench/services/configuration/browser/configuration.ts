@@ -46,7 +46,7 @@ export class DefaultConfiguration extends BaseDefaultConfiguration {
 	) {
 		super(logService);
 		this.cacheKey = { type: 'defaults', key: `${cacheScope}-configurationDefaultsOverrides` };
-		// Nexgile: apply product.json `configurationDefaults` (e.g. chat.disableAIFeatures and the
+		// Nxgyle: apply product.json `configurationDefaults` (e.g. chat.disableAIFeatures and the
 		// default color theme). Desktop builds do not populate
 		// environmentService.options.configurationDefaults from product.json, so without this the
 		// product's configuration defaults are silently ignored at runtime.

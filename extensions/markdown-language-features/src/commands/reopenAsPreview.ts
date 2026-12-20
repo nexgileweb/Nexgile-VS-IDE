@@ -5,14 +5,14 @@
 
 import * as vscode from 'vscode';
 import { Command } from '../commandManager';
-import { openInNexgilePreview } from '../preview/nexgilePreview';
+import { openInNxgylePreview } from '../preview/nxgylePreview';
 
 export class ReopenAsPreviewCommand implements Command {
 	public readonly id = 'markdown.reopenAsPreview';
 
 	public async execute() {
-		// Nexgile: a Markdown file on disk opens in Nexgile Code's preview instead (see nexgilePreview.ts).
-		if (await openInNexgilePreview(vscode.window.activeTextEditor?.document.uri)) {
+		// Nxgyle: a Markdown file on disk opens in Nxgyle Code's preview instead (see nxgylePreview.ts).
+		if (await openInNxgylePreview(vscode.window.activeTextEditor?.document.uri)) {
 			return;
 		}
 
@@ -33,8 +33,8 @@ export class TogglePreviewCommand implements Command {
 
 	public async execute() {
 		if (vscode.window.activeTextEditor) {
-			// Nexgile: a Markdown file on disk opens in Nexgile Code's preview instead (see nexgilePreview.ts).
-			if (await openInNexgilePreview(vscode.window.activeTextEditor.document.uri)) {
+			// Nxgyle: a Markdown file on disk opens in Nxgyle Code's preview instead (see nxgylePreview.ts).
+			if (await openInNxgylePreview(vscode.window.activeTextEditor.document.uri)) {
 				return;
 			}
 

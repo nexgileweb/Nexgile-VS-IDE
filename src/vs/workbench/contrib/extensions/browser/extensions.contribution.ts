@@ -932,8 +932,8 @@ class ExtensionsContributions extends Disposable implements IWorkbenchContributi
 				if (requireReload) {
 					notificationService.prompt(
 						Severity.Info,
-						vsixs.length > 1 ? localize('InstallVSIXs.successReload', "Completed installing extensions. Please reload Nexgile Code to enable them.")
-							: localize('InstallVSIXAction.successReload', "Completed installing extension. Please reload Nexgile Code to enable it."),
+						vsixs.length > 1 ? localize('InstallVSIXs.successReload', "Completed installing extensions. Please reload Nxgyle Code to enable them.")
+							: localize('InstallVSIXAction.successReload', "Completed installing extension. Please reload Nxgyle Code to enable it."),
 						[{
 							label: localize('InstallVSIXAction.reloadNow', "Reload Now"),
 							run: () => hostService.reload()

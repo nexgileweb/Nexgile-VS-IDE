@@ -5,13 +5,13 @@ Depends: @@DEPENDS@@
 Recommends: @@RECOMMENDS@@
 Priority: optional
 Architecture: @@ARCHITECTURE@@
-Maintainer: Nexgile <support@nexgile.com>
-Homepage: https://nexgile.com/
+Maintainer: Nxgyle <support@nxgyle.ai>
+Homepage: https://nxgyle.ai/
 Installed-Size: @@INSTALLEDSIZE@@
 Provides: @@NAME@@
 Conflicts: visual-studio-@@NAME@@
 Replaces: visual-studio-@@NAME@@
 Description: Code editing. Redefined.
- Nexgile Code is a powerful code editor that combines simplicity with what
+ Nxgyle Code is a powerful code editor that combines simplicity with what
  developers need for the core edit-build-debug cycle.
- See https://docs.nexgile.com for documentation.
+ See https://docs.nxgyle.ai for documentation.

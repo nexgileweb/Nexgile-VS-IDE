@@ -7,7 +7,7 @@
 # On Apple Silicon every executable must carry a valid code signature. The
 # kernel refuses to exec one that does not, and what the user sees is
 #
-#   "Check with the developer to make sure Nexgile Code works with this
+#   "Check with the developer to make sure Nxgyle Code works with this
 #    version of macOS. You may need to reinstall the application."
 #
 # That is the crash reporter, not a Gatekeeper prompt — the app was killed at

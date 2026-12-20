@@ -26,7 +26,7 @@ export function createNativeAboutDialogDetails(productService: IProductService, 
 	const copilotSdkVersion = formatCopilotVersion(productService.copilotVersions?.sdk);
 
 	const getDetails = (useAgo: boolean): string => {
-		// Nexgile: this product ships no default chat agent (AI comes from the bundled nexgile-code
+		// Nxgyle: this product ships no default chat agent (AI comes from the bundled nxgyle-code
 		// extension), so the GitHub Copilot runtime/SDK versions are not listed in About.
 		if (!productService.defaultChatAgent) {
 			return localize({ key: 'aboutDetailWithoutCopilot', comment: ['Electron, Chromium, Node.js and V8 are product names that need no translation'] },

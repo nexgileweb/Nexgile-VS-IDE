@@ -1,14 +1,14 @@
-# Nexgile Code
+# Nxgyle Code
 
 A professional code editor built for enterprise development teams.
 
 ## About
 
-Nexgile Code is a white-labeled distribution of VS Code, customized with enterprise-grade theming, branding, and configuration. It provides comprehensive code editing, navigation, IntelliSense, debugging, and a rich extensibility model via the [Open VSX](https://open-vsx.org/) marketplace.
+Nxgyle Code is a white-labeled distribution of VS Code, customized with enterprise-grade theming, branding, and configuration. It provides comprehensive code editing, navigation, IntelliSense, debugging, and a rich extensibility model via the [Open VSX](https://open-vsx.org/) marketplace.
 
 ## Features
 
-- **Enterprise Dark Theme** — WCAG AAA compliant Nexgile Dark Enterprise theme
+- **Enterprise Dark Theme** — WCAG AAA compliant Nxgyle Dark Enterprise theme
 - **Open VSX Marketplace** — Access thousands of extensions
 - **Full VS Code Compatibility** — Built on VS Code 1.149.0
 - **Cross-Platform** — Windows, macOS, and Linux support
@@ -18,7 +18,7 @@ Nexgile Code is a white-labeled distribution of VS Code, customized with enterpr
 ### Prerequisites
 
 - Node.js, the version in `.nvmrc` (24.x)
-- pnpm, the version `packageManager` in `package.json` pins (`nexgile-build.sh` installs it when missing)
+- pnpm, the version `packageManager` in `package.json` pins (`nxgyle-build.sh` installs it when missing)
 - Python 3.x
 - VS 2022 Build Tools with C++ Desktop workload (Windows)
 - Git
@@ -27,13 +27,13 @@ Nexgile Code is a white-labeled distribution of VS Code, customized with enterpr
 
 ```bash
 # Install dependencies and generate icons
-./nexgile-build.sh setup
+./nxgyle-build.sh setup
 
 # Development build with hot reload
-./nexgile-build.sh dev
+./nxgyle-build.sh dev
 
 # Production build with installer
-./nexgile-build.sh prod
+./nxgyle-build.sh prod
 ```
 
 ### Manual Build (Windows)
@@ -48,9 +48,9 @@ pnpm run watch
 ## Repository Structure
 
 - `product.json` — Product identity and configuration
-- `extensions/nexgile-theme/` — Enterprise dark and light themes
+- `extensions/nxgyle-theme/` — Enterprise dark and light themes
 - `resources/win32/` — Windows icons and assets
-- `nexgile-build.sh` — Build convenience script
+- `nxgyle-build.sh` — Build convenience script
 
 ## License
 

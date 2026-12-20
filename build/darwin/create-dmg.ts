@@ -231,7 +231,7 @@ async function main(buildDir?: string, outDir?: string): Promise<void> {
 
 	// Derived from product.json rather than hard-coded, so a rebrand does not
 	// leave the installer named after the old product. Spaces are stripped
-	// because this is a filename: `Nexgile Code` -> `NexgileCode`.
+	// because this is a filename: `Nxgyle Code` -> `NxgyleCode`.
 	const productFileName = product.nameShort.replace(/\s+/g, '');
 	const dmgName = `${productFileName}Setup-darwin-${arch}`;
 	const artifactPath = path.join(outDir, `${dmgName}.dmg`);
@@ -239,7 +239,7 @@ async function main(buildDir?: string, outDir?: string): Promise<void> {
 	const diskIconPath = path.join(root, 'resources', 'darwin', 'code.icns');
 
 	// The volume name is what Finder shows when the DMG is mounted, and it was
-	// hard-coded to upstream's product names — so a Nexgile Code installer
+	// hard-coded to upstream's product names — so a Nxgyle Code installer
 	// mounted as `/Volumes/VS Code`. `nameLong` is the same string the .app
 	// bundle already uses.
 	let title = product.nameLong;

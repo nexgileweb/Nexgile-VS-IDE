@@ -77,7 +77,7 @@ type OnboardingActionEvent = {
 
 type EnterpriseSignInUiState = 'options' | 'instance' | 'progress';
 
-// Nexgile: the bundled nexgile-code agent replaces VS Code's default chat agent, so
+// Nxgyle: the bundled nxgyle-code agent replaces VS Code's default chat agent, so
 // product.defaultChatAgent is intentionally absent. This upstream onboarding is gated off
 // (workbench.welcomePage.experimentalOnboarding) and show() returns early when there is no
 // default chat agent, so fall back to an empty config to load without throwing at startup.
@@ -171,7 +171,7 @@ export class OnboardingVariationA extends Disposable implements IOnboardingServi
 	}
 
 	show(): void {
-		// Nexgile: no VS Code default chat agent (the bundled nexgile-code agent provides AI),
+		// Nxgyle: no VS Code default chat agent (the bundled nxgyle-code agent provides AI),
 		// so this upstream onboarding is intentionally disabled.
 		if (!product.defaultChatAgent) {
 			return;

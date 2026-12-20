@@ -140,7 +140,7 @@ function fixedContainingBlocks(css: string): string[] {
 	return found;
 }
 
-suite('Nexgile theme stylesheet', () => {
+suite('Nxgyle theme stylesheet', () => {
 	ensureNoDisposablesAreLeakedInTestSuite();
 
 	test('finds the properties that trap fixed elements, wherever a stylesheet puts them', () => {
@@ -167,7 +167,7 @@ suite('Nexgile theme stylesheet', () => {
 	// transform or filter on a part, a tab or header bar, the terminal, an editor or a menu cuts off the menus opened
 	// from it, so do not add one of those here.
 	test('glass effects are only on elements that no menu is cut off by', () => {
-		const extension = FileAccess.asFileUri('vs/../../extensions/nexgile-theme').fsPath;
+		const extension = FileAccess.asFileUri('vs/../../extensions/nxgyle-theme').fsPath;
 		const manifest: { contributes: { css: { path: string }[] } } = JSON.parse(fs.readFileSync(join(extension, 'package.json'), 'utf8'));
 		const actual = manifest.contributes.css.flatMap(({ path }) => fixedContainingBlocks(fs.readFileSync(join(extension, path), 'utf8')));
 
@@ -200,6 +200,6 @@ suite('Nexgile theme stylesheet', () => {
 			'.monaco-workbench .debug-toolbar { backdrop-filter }',
 			// Leaf control.
 			'.monaco-workbench .keybinding .monaco-keybinding-key { backdrop-filter }',
-		], 'A menu, submenu or dropdown that opens inside an element with one of these properties can be cut off at that element\'s edge. See the glass rule at the top of nexgile-glass.css.');
+		], 'A menu, submenu or dropdown that opens inside an element with one of these properties can be cut off at that element\'s edge. See the glass rule at the top of nxgyle-glass.css.');
 	});
 });

@@ -22,7 +22,7 @@ export const recommendedDeps = [
 	'socat', // agent command sandboxing
 ];
 
-// NOTE (Nexgile fork): the amd64 list below is re-baselined against what THIS
+// NOTE (Nxgyle fork): the amd64 list below is re-baselined against what THIS
 // repo's CI actually produces, and no longer matches upstream's.
 //
 // Upstream compiles the native modules inside a build container pinned to an old

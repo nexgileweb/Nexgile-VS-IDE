@@ -159,20 +159,20 @@ suite('ContextKeyService', () => {
 		assert.deepStrictEqual(contextKeyService.contextMatchesRules(expr), true);
 	});
 
-	test('Nexgile: _nexgile.getContextKeyValue reads back a key set with setContext', () => {
+	test('Nxgyle: _nxgyle.getContextKeyValue reads back a key set with setContext', () => {
 		const configurationService: IConfigurationService = new TestConfigurationService();
 		const contextKeyService: IContextKeyService = testDisposables.add(new ContextKeyService(configurationService));
 		const instantiationService = testDisposables.add(new TestInstantiationService(new ServiceCollection(
 			[IConfigurationService, configurationService],
 			[IContextKeyService, contextKeyService],
 		)));
-		const getContextKeyValue = CommandsRegistry.getCommand('_nexgile.getContextKeyValue')!.handler;
+		const getContextKeyValue = CommandsRegistry.getCommand('_nxgyle.getContextKeyValue')!.handler;
 
-		instantiationService.invokeFunction(setContext, 'nexgile-code.licensed', true);
+		instantiationService.invokeFunction(setContext, 'nxgyle-code.licensed', true);
 
 		assert.deepStrictEqual([
-			instantiationService.invokeFunction(getContextKeyValue, 'nexgile-code.licensed'),
-			instantiationService.invokeFunction(getContextKeyValue, 'nexgile-code.neverSet'),
+			instantiationService.invokeFunction(getContextKeyValue, 'nxgyle-code.licensed'),
+			instantiationService.invokeFunction(getContextKeyValue, 'nxgyle-code.neverSet'),
 			instantiationService.invokeFunction(getContextKeyValue, 42),
 		], [true, undefined, undefined]);
 	});

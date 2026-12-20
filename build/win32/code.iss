@@ -8,14 +8,14 @@
 AppId={#AppId}
 AppName={#NameLong}
 AppVerName={#NameVersion}
-AppPublisher=Nexgile
-AppPublisherURL=https://nexgile.com/
-AppSupportURL=https://nexgile.com/support
-AppUpdatesURL=https://nexgile.com/download
+AppPublisher=Nxgyle
+AppPublisherURL=https://nxgyle.ai/
+AppSupportURL=https://nxgyle.ai/support
+AppUpdatesURL=https://nxgyle.ai/download
 DefaultGroupName={#NameLong}
 AllowNoIcons=yes
 OutputDir={#OutputDir}
-OutputBaseFilename=NexgileCodeSetup
+OutputBaseFilename=NxgyleCodeSetup
 Compression=lzma
 SolidCompression=yes
 AppMutex={code:GetAppMutex}
@@ -1390,7 +1390,7 @@ begin
 
   #if "user" == InstallTarget
     if not WizardSilent() and IsAdmin() then begin
-      if MsgBox('This User Installer is not meant to be run as an Administrator. If you would like to install {#NameLong} for all users in this system, download the System Installer instead from https://nexgile.com/download. Are you sure you want to continue?', mbError, MB_OKCANCEL) = IDCANCEL then begin
+      if MsgBox('This User Installer is not meant to be run as an Administrator. If you would like to install {#NameLong} for all users in this system, download the System Installer instead from https://nxgyle.ai/download. Are you sure you want to continue?', mbError, MB_OKCANCEL) = IDCANCEL then begin
         Result := False;
       end;
     end;

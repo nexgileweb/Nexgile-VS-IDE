@@ -91,11 +91,11 @@ export function hygiene(some: NodeJS.ReadableStream | string[] | undefined, runO
 	let errorCount = 0;
 
 	const productJson = through(function (file: VinylFile) {
-		// Nexgile Code: product.json is still parsed so a malformed file fails hygiene, but the
+		// Nxgyle Code: product.json is still parsed so a malformed file fails hygiene, but the
 		// upstream "no extensionsGallery" rule is disabled: this product ships with a gallery.
 		JSON.parse(file.contents!.toString('utf8'));
 
-		// Nexgile Code: Allow Microsoft marketplace (intentional for VS Code extension compatibility)
+		// Nxgyle Code: Allow Microsoft marketplace (intentional for VS Code extension compatibility)
 		// const galleryUrl = product.extensionsGallery?.serviceUrl ?? '';
 		// if (product.extensionsGallery && galleryUrl.includes('marketplace.visualstudio.com')) {
 		// 	console.error(`product.json: Contains Microsoft 'extensionsGallery'`);

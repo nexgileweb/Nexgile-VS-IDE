@@ -1,0 +1,51 @@
+{
+  "name": "nxgyle-theme",
+  "displayName": "Nxgyle Enterprise Themes",
+  "description": "Professional dark and light themes for Nxgyle Code",
+  "categories": [
+    "Themes"
+  ],
+  "version": "1.0.0",
+  "publisher": "nxgyle",
+  "license": "MIT",
+  "engines": {
+    "vscode": "*"
+  },
+  "enabledApiProposals": ["css"],
+  "contributes": {
+    "themes": [
+      {
+        "id": "Nxgyle Teal Dark",
+        "label": "Nxgyle Teal Dark",
+        "uiTheme": "vs-dark",
+        "path": "./themes/nxgyle-teal-dark.json"
+      },
+      {
+        "id": "Nxgyle Dark Enterprise",
+        "label": "Nxgyle Dark Enterprise",
+        "uiTheme": "vs-dark",
+        "path": "./themes/nxgyle-dark.json"
+      },
+      {
+        "id": "Nxgyle Light Enterprise",
+        "label": "Nxgyle Light Enterprise",
+        "uiTheme": "vs",
+        "path": "./themes/nxgyle-light.json"
+      }
+    ],
+    "css": [
+      {
+        "path": "./styles/nxgyle-glass.css"
+      }
+    ],
+    "configurationDefaults": {
+      "workbench.colorTheme": "Nxgyle Teal Dark",
+      "workbench.preferredDarkColorTheme": "Nxgyle Teal Dark",
+      "workbench.preferredLightColorTheme": "Nxgyle Light Enterprise"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nexgileweb/Nexgile-VS-IDE.git"
+  }
+}

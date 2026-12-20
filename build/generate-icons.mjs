@@ -30,7 +30,7 @@ const WIN32 = join(ROOT, 'resources', 'win32');
 const DARWIN = join(ROOT, 'resources', 'darwin');
 const LINUX = join(ROOT, 'resources', 'linux');
 const SERVER = join(ROOT, 'resources', 'server');
-const SVG_PATH = join(WIN32, 'nexgile-icon.svg');
+const SVG_PATH = join(WIN32, 'nxgyle-icon.svg');
 
 const svgBuffer = readFileSync(SVG_PATH);
 
