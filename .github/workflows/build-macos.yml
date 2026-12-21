@@ -1,6 +1,11 @@
 name: Build macOS
 
 on:
+  # TEMPORARY: builds every arch and edition on a push to this branch, to test the
+  # VS Code 1.151.1 re-baseline (workflow_dispatch cannot be started from the agent).
+  push:
+    branches:
+      - claude/project-thread-th8k6n
   workflow_dispatch:
     inputs:
       arch:
@@ -28,10 +33,10 @@ on:
 
 jobs:
   build-arm64:
-    if: ${{ inputs.arch == 'arm64' || inputs.arch == 'both' }}
+    if: ${{ github.event_name == 'push' || inputs.arch == 'arm64' || inputs.arch == 'both' }}
     strategy:
       matrix:
-        edition: ${{ fromJSON(inputs.edition == 'both' && '["standard","taa"]' || format('["{0}"]', inputs.edition || 'standard')) }}
+        edition: ${{ fromJSON((github.event_name == 'push' || inputs.edition == 'both') && '["standard","taa"]' || format('["{0}"]', inputs.edition || 'standard')) }}
     name: macOS arm64 (Apple Silicon, ${{ matrix.edition }})
     # macos-14 was retired by GitHub and now refuses jobs.
     runs-on: macos-15
@@ -159,10 +164,10 @@ jobs:
           retention-days: 30
 
   build-x64:
-    if: ${{ inputs.arch == 'x64' || inputs.arch == 'both' }}
+    if: ${{ github.event_name == 'push' || inputs.arch == 'x64' || inputs.arch == 'both' }}
     strategy:
       matrix:
-        edition: ${{ fromJSON(inputs.edition == 'both' && '["standard","taa"]' || format('["{0}"]', inputs.edition || 'standard')) }}
+        edition: ${{ fromJSON((github.event_name == 'push' || inputs.edition == 'both') && '["standard","taa"]' || format('["{0}"]', inputs.edition || 'standard')) }}
     name: macOS x64 (Intel, ${{ matrix.edition }})
     # macos-13 was retired by GitHub and now refuses jobs.
     runs-on: macos-15-intel
