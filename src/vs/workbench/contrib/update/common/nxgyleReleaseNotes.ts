@@ -33,6 +33,51 @@ interface INxgyleRelease {
 }
 
 const releases = new Map<string, INxgyleRelease>([
+	['1.151', {
+		title: 'Nxgyle Code 1.151',
+		intro: `Release date: December 2026
+
+Nxgyle Code 1.151 is built on Visual Studio Code 1.151 and ships with version 3.6.184 of the Nxgyle Code agent. These notes cover what has changed since Nxgyle Code 1.149.
+
+Coming from a version older than 1.149.9? The company behind Nxgyle Code is now Nxgyle, at [nxgyle.ai](https://nxgyle.ai). The editor and the agent keep their settings in new folders under the new name, so this version starts like a fresh install: sign in, enter your licence key and add your AI providers again.`,
+		highlights: [
+			{ icon: 'versions', title: 'Built on Visual Studio Code 1.151', description: 'The editor moves from the Visual Studio Code 1.149 base to 1.151 and picks up the diff, source control, Git and theme improvements made in between.' },
+			{ icon: 'diff', title: 'Faster diffs', description: 'Diffs are now computed by a WebAssembly build of the diff algorithm, in the diff editor and in the change markers beside your code.' },
+			{ icon: 'diff-multiple', title: 'Multi-file diffs as cards', description: 'Reviewing several changed files at once shows each file as a compact card of its own.' },
+			{ icon: 'git-commit', title: 'SHA-256 Git repositories', description: 'Source Control reads repositories that use SHA-256 object IDs, as well as the usual SHA-1 ones.' },
+			{ icon: 'symbol-file', title: 'Modern file icons', description: 'Two new file icon themes, VS Code Modern Icons and VS Code Modern Color Icons, can be picked with Preferences: File Icon Theme.' },
+		],
+		details: `## Nxgyle Code IDE
+
+**Built on Visual Studio Code 1.151.** The editor moves from the Visual Studio Code 1.149 base to 1.151. Visual Studio Code's own AI features, including its Agents window and remote agent sessions, stay switched off: all AI in Nxgyle Code comes from the Nxgyle Code agent.
+
+**Faster diffs.** The diff editor and the change markers in the editor's gutter now use the WebAssembly build of the diff algorithm by default, which was an experiment in 1.149. Set \`diffEditor.diffAlgorithm\` to \`advanced\` to go back in the diff editor.
+
+**Multi-file diffs as cards.** When you review several changed files at once, for example all changes of a commit, each file shows as a compact card. \`multiDiffEditor.experimental.variant\` set to \`noCards\` keeps the compact layout without cards.
+
+**SHA-256 Git repositories.** Source Control works in repositories created with SHA-256 object IDs, whose commit IDs are 64 characters long.
+
+**Modern file icons.** Two new file icon themes, **VS Code Modern Icons** and its colored variant, give the JavaScript, TypeScript and configuration file icons a consistent look, and their folder icons follow the theme's text color. Pick one with **Preferences: File Icon Theme**.
+
+**Supported systems.** macOS Ventura and Sonoma are no longer supported: use macOS Sequoia (15) or later. 32-bit ARM Linux is no longer supported either; Linux builds are for 64-bit Intel and ARM.
+
+## Nxgyle Code agent 3.6.184
+
+The agent is the same version as in Nxgyle Code 1.149.9: its notes are under **Earlier in Nxgyle Code 1.149** below.
+
+## Earlier in Nxgyle Code 1.149
+
+Coming from Nxgyle Code 1.149 or older? The 1.149 builds moved Nxgyle Code from the Visual Studio Code 1.145 base to 1.149 and brought:
+
+- **A new name**: the editor, its installers and the agent are named Nxgyle Code, and links point to nxgyle.ai. The agent is now the \`nxgyle.nxgyle-code\` extension, reads a project's agent files from \`.nxgyle/\`, \`.nxgylerules\`, \`.nxgylemodes\` and \`.nxgyleignore\`, and its command-line tool is \`nxgyle\`.
+- **A PDF viewer**: PDF files open in a read-only viewer with find, an outline, zoom and text selection, and a changed PDF opens side by side in Source Control.
+- **Markdown tables and sections**: tables stay rendered in the Markdown editor, and \`<details>\` blocks open and close.
+- **Attach any file**: PDFs, Word and Excel files, slides, e-mails, ZIP archives, logs, videos, audio and pictures go with a message, with credentials removed.
+- **A check for secrets before sending**: what goes to an AI provider is checked on your machine for keys, tokens and passwords first.
+- **Pull requests beyond GitHub**: the agent works with pull requests and issues on GitLab, Azure DevOps and Bitbucket, and asks before anything it posts or merges.
+- **The sandbox on Windows**, **an advisor when the agent gets stuck**, **requirements kept in step with the code**, **Test-First**, **review findings in the editor**, **find in chat** and **deep research**.
+`,
+	}],
 	['1.149', {
 		title: 'Nxgyle Code 1.149',
 		intro: `Release date: December 2026

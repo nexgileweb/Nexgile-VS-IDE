@@ -10,7 +10,7 @@ Nxgyle Code is a white-labeled distribution of VS Code, customized with enterpri
 
 - **Enterprise Dark Theme** — WCAG AAA compliant Nxgyle Dark Enterprise theme
 - **Open VSX Marketplace** — Access thousands of extensions
-- **Full VS Code Compatibility** — Built on VS Code 1.149.0
+- **Full VS Code Compatibility** — Built on VS Code 1.151.1
 - **Cross-Platform** — Windows, macOS, and Linux support
 
 ## Building from Source

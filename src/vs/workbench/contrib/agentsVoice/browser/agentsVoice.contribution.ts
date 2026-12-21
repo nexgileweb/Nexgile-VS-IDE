@@ -22,7 +22,6 @@ import { Disposable } from '../../../../base/common/lifecycle.js';
 import { autorun } from '../../../../base/common/observable.js';
 import { KeyCode, KeyMod } from '../../../../base/common/keyCodes.js';
 import { PolicyCategory } from '../../../../base/common/policy.js';
-import { URI } from '../../../../base/common/uri.js';
 import * as nls from '../../../../nls.js';
 import { Action2, MenuId, registerAction2 } from '../../../../platform/actions/common/actions.js';
 import { Extensions as ConfigurationExtensions, ConfigurationScope, IConfigurationRegistry } from '../../../../platform/configuration/common/configurationRegistry.js';
@@ -59,6 +58,7 @@ import { IWorkbenchEnvironmentService } from '../../../services/environment/comm
 import { IChatWidgetService } from '../../chat/browser/chat.js';
 import { IChatExecuteActionContext } from '../../chat/browser/actions/chatExecuteActions.js';
 import product from '../../../../platform/product/common/product.js';
+import { focusChatInputIfElsewhere, retargetVoiceToInput } from '../../chat/browser/voiceClient/voiceInputUtils.js';
 
 // --- Context Keys ---
 
@@ -278,22 +278,14 @@ registerAction2(class extends Action2 {
 
 		// An explicit press in another composer transfers Voice Mode ownership to
 		// that composer. The draft sentinel deliberately clears the concrete target.
-		const widget = accessor.get(IWorkbenchEnvironmentService).isSessionsWindow
-			? undefined : context?.widget ?? accessor.get(IChatWidgetService).lastFocusedWidget;
-		const currentSession = widget?.viewModel?.sessionResource.toString()
-			?? await accessor.get(ICommandService).executeCommand<string | undefined>('_chat.voice.getCurrentSession');
-		if (currentSession) {
-			try {
-				const resource = URI.parse(currentSession);
-				if (resource.scheme === 'sessions-voice') {
-					voiceController.setDraftTarget();
-				} else {
-					voiceController.setTargetSession(resource);
-					voiceController.activateSession(resource);
-				}
-			} catch {
-				// The routing command owns validation; leave the current target unchanged.
-			}
+		const focused = accessor.get(IWorkbenchEnvironmentService).isSessionsWindow
+			? undefined : accessor.get(IChatWidgetService).lastFocusedWidget;
+		const widget = context?.widget ?? (focused?.viewModel ? focused : undefined);
+		if (!await retargetVoiceToInput(widget, accessor.get(ICommandService), voiceController)) {
+			return;
+		}
+		if (context?.widget) {
+			focusChatInputIfElsewhere(context.widget);
 		}
 
 		// Ensure the session is connected before we start recording. The mic
