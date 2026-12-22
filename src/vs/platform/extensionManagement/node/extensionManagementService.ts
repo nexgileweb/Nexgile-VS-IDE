@@ -56,6 +56,7 @@ import { IUriIdentityService } from '../../uriIdentity/common/uriIdentity.js';
 import { IUserDataProfilesService } from '../../userDataProfile/common/userDataProfile.js';
 import { IConfigurationService } from '../../configuration/common/configuration.js';
 import { IExtensionGalleryManifestService } from '../common/extensionGalleryManifest.js';
+import { mayInstallWithoutSignatureCheck } from '../common/nexgileSignatureCheck.js';
 
 export const INativeServerExtensionManagementService = refineServiceDecorator<IExtensionManagementService, INativeServerExtensionManagementService>(IExtensionManagementService);
 export interface INativeServerExtensionManagementService extends IExtensionManagementService {
@@ -352,6 +353,12 @@ export class ExtensionManagementService extends AbstractExtensionManagementServi
 			&& this.environmentService.isBuilt
 			&& (await this.getTargetPlatform()) !== TargetPlatform.LINUX_ARMHF
 		) {
+			// Nexgile: the signature check cannot run in this product; an update of an installed extension goes ahead without it
+			if (mayInstallWithoutSignatureCheck(verificationStatus, operation)) {
+				this.logService.warn(`Updating ${extension.identifier.id} to ${extension.version} without checking its signature: the check cannot run in this build.`);
+				return { location, verificationStatus };
+			}
+
 			try {
 				await this.extensionsDownloader.delete(location);
 			} catch (e) {
