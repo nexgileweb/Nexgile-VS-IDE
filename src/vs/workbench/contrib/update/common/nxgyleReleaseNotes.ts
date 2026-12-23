@@ -37,7 +37,7 @@ const releases = new Map<string, INxgyleRelease>([
 		title: 'Nxgyle Code 1.151',
 		intro: `Release date: December 2026
 
-Nxgyle Code 1.151 is built on Visual Studio Code 1.151 and ships with version 3.6.184 of the Nxgyle Code agent. These notes cover what has changed since Nxgyle Code 1.149.
+Nxgyle Code 1.151 is built on Visual Studio Code 1.151 and ships with version 3.6.185 of the Nxgyle Code agent. These notes cover what has changed since Nxgyle Code 1.149.
 
 Coming from a version older than 1.149.9? The company behind Nxgyle Code is now Nxgyle, at [nxgyle.ai](https://nxgyle.ai). The editor and the agent keep their settings in new folders under the new name, so this version starts like a fresh install: sign in, enter your licence key and add your AI providers again.`,
 		highlights: [
@@ -61,9 +61,19 @@ Coming from a version older than 1.149.9? The company behind Nxgyle Code is now 
 
 **Supported systems.** macOS Ventura and Sonoma are no longer supported: use macOS Sequoia (15) or later. 32-bit ARM Linux is no longer supported either; Linux builds are for 64-bit Intel and ARM.
 
-## Nxgyle Code agent 3.6.184
+## Nxgyle Code agent 3.6.185
 
-The agent is the same version as in Nxgyle Code 1.149.9: its notes are under **Earlier in Nxgyle Code 1.149** below.
+**Claude Opus 5.6 and Sonnet 5.6.** Both can be picked on Anthropic, Amazon Bedrock, Google Vertex AI, OpenRouter and the Vercel AI Gateway. A provider you have not picked a model for now starts on the one that suits coding best: Claude Sonnet 5.6 on Anthropic, Vertex and the gateways, Claude Sonnet 5.5 on Bedrock (which serves it in more regions), Gemini Helium on Gemini, Grok 4.7 on xAI, GLM-5.4 on Z.ai and GPT-6.2 Sol on OpenAI. Also new: Gemini Helium, Mistral 5 Flash and Nano, MiniMax M3.1 Flash and M4, Qwen4 Max and DeepSeek V4.1 Flash 1214. Claude 4.7 and later models are now called with the settings Anthropic requires, also through Bedrock, Vertex and the gateways, and Bedrock sends them the effort you choose.
+
+**Attaching files.** A large file you drop on the chat now crosses in 512 KB slices, so the editor holds far less memory, and a large HAR or JSON file no longer holds it up. When a long chat is condensed automatically, the files you just sent stay with it. Editing your first message keeps its pictures and files, AVIF pictures go to models that see pictures, a browser tab drops without holding Shift, credentials spoken in a recording are masked in its transcript, and a program with no extension, or one the list does not name, asks before it opens. A file type your organization's policy turns off stays off inside ZIP archives and e-mails, and pictures count toward a message's 20 files. Attachments are easier to use from the keyboard and with a screen reader: the focus returns to the message box after the file picker or a removed chip, a greyed chip says why, and high contrast outlines every attachment area.
+
+**Steadier runs.** A tool call that keeps repeating itself, such as a file written as near-copies of the same lines, is stopped after about 100,000 characters, and a command that grows a little each time it runs now counts as a loop too. A long file the model writes no longer keeps the editor busy, rewriting a file with the content it already held is reported as no change, and DeepSeek, LiteLLM, Requesty, Unbound, Vercel AI Gateway and Mistral keep a reply cut off at its output limit as far as it got.
+
+**Models on your own computer.** Ollama, LM Studio and other local servers now wait as long as the API request timeout setting says, also past five minutes. Ollama refuses a request larger than the model's window, and says where to set a larger one, instead of silently dropping its beginning, and a chat's title no longer holds up the first answer.
+
+**The sandbox and the command line.** In a confined command, .NET works right after an SDK update, and with the network blocked .NET, Go and Gradle build from the packages already on your computer. \`nxgyle -p\` runs a task nobody watches with a much smaller prompt, a command that runs past five minutes carries on in the background, and a command hidden inside a shell expansion is refused with a reason instead of waiting for ever.
+
+Everything else in the agent is under **Earlier in Nxgyle Code 1.149** below.
 
 ## Earlier in Nxgyle Code 1.149
 
