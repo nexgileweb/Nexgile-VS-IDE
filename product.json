@@ -111,10 +111,10 @@
 		},
 		{
 			"name": "nxgyle.nxgyle-code",
-			"version": "3.6.185",
-			"sha256": "e59bc04bb0028fb56cba9c7adf0b2d05639518e2aa8c5b5c5b5388f57bef12bf",
+			"version": "3.6.186",
+			"sha256": "94131ee475b52230a331a75189d5fc5c865ff758736b18e3dbc8769be7d255b1",
 			"repo": "https://github.com/nexgileweb/Nexgile-RC-CodingAgent",
-			"vsix": "build/extensions/nxgyle-code-3.6.185.vsix",
+			"vsix": "build/extensions/nxgyle-code-3.6.186.vsix",
 			"metadata": {
 				"id": "nxgyle-code-builtin-001",
 				"publisherId": {

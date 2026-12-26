@@ -37,7 +37,7 @@ const releases = new Map<string, INxgyleRelease>([
 		title: 'Nxgyle Code 1.151',
 		intro: `Release date: December 2026
 
-Nxgyle Code 1.151 is built on Visual Studio Code 1.151 and ships with version 3.6.185 of the Nxgyle Code agent. These notes cover what has changed since Nxgyle Code 1.149.
+Nxgyle Code 1.151 is built on Visual Studio Code 1.151 and ships with version 3.6.186 of the Nxgyle Code agent. These notes cover what has changed since Nxgyle Code 1.149.
 
 Coming from a version older than 1.149.9? The company behind Nxgyle Code is now Nxgyle, at [nxgyle.ai](https://nxgyle.ai). The editor and the agent keep their settings in new folders under the new name, so this version starts like a fresh install: sign in, enter your licence key and add your AI providers again.`,
 		highlights: [
@@ -61,7 +61,11 @@ Coming from a version older than 1.149.9? The company behind Nxgyle Code is now 
 
 **Supported systems.** macOS Ventura and Sonoma are no longer supported: use macOS Sequoia (15) or later. 32-bit ARM Linux is no longer supported either; Linux builds are for 64-bit Intel and ARM.
 
-## Nxgyle Code agent 3.6.185
+## Nxgyle Code agent 3.6.186
+
+**Migrations.** The new **Migrations** view in the activity bar takes a legacy system to new code and proves the new code against the old system's recorded behaviour. A migration runs like a Threads project: you connect the old code (a repository, or library exports from z/OS or SAP), its databases and platforms, and the target for the new code. Nxgyle reads them, cuts the system into slices and records the old system at work as cases. Slice threads then write the new code, twelve gates prove each slice against the recordings, every difference is triaged and the data is reconciled, and the sign-offs end in a sealed evidence pack you export. Switching users and production data over stays with your release team. Turn the view off with the \`nxgyle-code.migrations.enabled\` setting.
+
+**Cortex runs on NxGraph 2.14.3.** RPG on IBM i and mainframe members without a file extension are read, COBOL programs on CICS are linked by transaction id, copybooks that end in \`.inc\` or \`.dcl\` and copybooks in Shift_JIS are found, Spring routes written in Groovy and Groovy's getters and setters are linked, and Gradle composite builds and a JavaScript or TypeScript monorepo in a folder of a larger repository are read as one. Large TypeScript and JavaScript projects index faster, without holding up the editor when indexing starts. Rebuild each project's index once with **Build Cortex Index**: until then the agent knows the index is out of date.
 
 **Claude Opus 5.6 and Sonnet 5.6.** Both can be picked on Anthropic, Amazon Bedrock, Google Vertex AI, OpenRouter and the Vercel AI Gateway. A provider you have not picked a model for now starts on the one that suits coding best: Claude Sonnet 5.6 on Anthropic, Vertex and the gateways, Claude Sonnet 5.5 on Bedrock (which serves it in more regions), Gemini Helium on Gemini, Grok 4.7 on xAI, GLM-5.4 on Z.ai and GPT-6.2 Sol on OpenAI. Also new: Gemini Helium, Mistral 5 Flash and Nano, MiniMax M3.1 Flash and M4, Qwen4 Max and DeepSeek V4.1 Flash 1214. Claude 4.7 and later models are now called with the settings Anthropic requires, also through Bedrock, Vertex and the gateways, and Bedrock sends them the effort you choose.
 
@@ -72,6 +76,12 @@ Coming from a version older than 1.149.9? The company behind Nxgyle Code is now 
 **Models on your own computer.** Ollama, LM Studio and other local servers now wait as long as the API request timeout setting says, also past five minutes. Ollama refuses a request larger than the model's window, and says where to set a larger one, instead of silently dropping its beginning, and a chat's title no longer holds up the first answer.
 
 **The sandbox and the command line.** In a confined command, .NET works right after an SDK update, and with the network blocked .NET, Go and Gradle build from the packages already on your computer. \`nxgyle -p\` runs a task nobody watches with a much smaller prompt, a command that runs past five minutes carries on in the background, and a command hidden inside a shell expansion is refused with a reason instead of waiting for ever.
+
+**Threads.** **Resume all** starts with the thread that has waited longest and lets a thread without room for its worktree wait its turn, **Merge when ready** no longer starts a test run while another thread is finishing its pull request, and a thread now starts even when the threads it waits for conflict, merging what conflicts itself. A deep research report says how sure it is of each claim, and a screenshot a report delivers reaches the project's Library. Auto mode's reviewer now sees which lines an edit changes, and who made what a command would delete.
+
+**Fewer false passes and false stops.** A type check, lint or test run that was cut short no longer counts as passed, a command that repeats one long part of itself on a line is stopped early, a provider's bot check is waited out instead of ending the task, and a broken picture no longer ends a conversation. The check for secrets no longer takes ordinary code for a password, and a protected file stays protected however a command spells its name.
+
+**DeepSeek and OpenRouter.** DeepSeek's V4 models get Nxgyle's instructions as a system message and think as hard as you ask, its newer Flash models are sampled as their model cards recommend, and OpenRouter counts what a request costs once instead of twice. On the command line, \`nxgyle -p --tries\` tries a task several times and keeps the best attempt, and on Linux a confined command that fills the memory is stopped before the editor is.
 
 Everything else in the agent is under **Earlier in Nxgyle Code 1.149** below.
 
